@@ -124,7 +124,8 @@ try {
     if ($manual.Contains('\n') -or $manual.Contains('\r') -or !$manual.Contains([string][char]13+[char]10) -or $manual -match '(?<!\r)\n|\r(?!\n)') {
         throw 'README.txt must use real Windows CRLF line breaks'
     }
-    Copy-Item pluginst.inf,README.txt,license.txt,COPYING -Destination $stage
+    Copy-Item NOTICE.txt "$stage\license.txt"
+    Copy-Item pluginst.inf,README.txt,COPYING -Destination $stage
     New-Item -ItemType Directory dist -Force | Out-Null
     $releasePath=Join-Path $PSScriptRoot (Join-Path 'dist' $releaseName)
     Remove-Item -LiteralPath (Join-Path $PSScriptRoot 'dist\WCX-Observer.zip') -Force -ErrorAction SilentlyContinue
