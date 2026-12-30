@@ -3,24 +3,28 @@
     <!-- Dorsal vane and neck -->
     <path d="M-23-33V-91H1L26-33Z"/>
     <path d="M-78-98Q-14-129 66-102Q53-82 21-82H-28Q-55-82-78-98Z"/>
-    <path d="M-57-99Q-6-114 47-101Q25-95-4-95Z" fill="#fff1ab" stroke="none"/>
+    <path d="M-49-99Q-6-113 42-101Q8-89-49-99Z" fill="#45daff" stroke="#13204c" stroke-width="4"/>
     <!-- Short rear housing -->
     <path d="M-145 15Q-110-4-90-21L-65 48Q-119 49-145 15Z" fill="#213db5"/>
     <path d="M-101 39C-117-13-86-45-36-25L-5 5L-9 49Q-77 68-101 39Z" fill="#2144ca"/>
     <path d="M-104 15Q-104-41-34-29Q-57-15-52 15Z"/>
     <path d="M-52-5H9V48H-52Z" fill="#203eb0"/>
     <path d="M-104 34Q-109 21-106 5H-6V23H-86Q-99 23-104 34Z"/>
+    <path d="M-88-8Q-76-20-61-20" stroke="#fff2b0" stroke-width="5" fill="none"/>
     <path d="M-41 72Q13 112 86 87L45 54Z"/>
     <!-- Main shell and concentric optical assembly -->
     <path d="M91-64H50C-32-64-39 94 52 94H91Z" fill="#e69a29"/>
-    <path d="M14 8Q20-37 51-58H82L56 8Z" fill="#ffd66d" stroke="none"/>
+    <path d="M13 8Q20-40 51-60H79Q47-40 39 8Z" fill="#ffd66d" stroke="none"/>
+    <path d="M26-24Q37-46 54-53" fill="none" stroke="#fff1b1" stroke-width="5"/>
     <path d="M65-63C-4-63-4 93 65 93" stroke="#13204c" fill="none"/>
     <ellipse cx="92" cy="15" rx="57" ry="79"/>
     <ellipse cx="102" cy="15" rx="49" ry="66" fill="#244bc9"/>
-    <path d="M60 4Q64-37 98-44Q76-21 75 4Z" fill="#87dfff" stroke="none"/>
+    <path d="M60 4Q64-37 98-44Q76-21 75 4ZM60 12H74L75 21H60Z" fill="#87dfff" stroke="none"/>
     <ellipse cx="123" cy="15" rx="35" ry="47" fill="#111f51"/>
     <ellipse cx="132" cy="15" rx="29" ry="42"/>
+    <path d="M111 12Q112-10 129-19" fill="none" stroke="#fff3ba" stroke-width="5"/>
     <ellipse cx="137" cy="15" rx="14" ry="23" fill="#142152" stroke="none"/>
-    <ellipse cx="141" cy="10" rx="6" ry="10" fill="#54e1ff" stroke="none"/>
+    <ellipse cx="138" cy="14" rx="8" ry="14" fill="#54e1ff" stroke="none"/>
+    <circle cx="133" cy="5" r="4.5" fill="#fff" stroke="none"/>
   </g>
 </svg>
