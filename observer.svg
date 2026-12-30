@@ -1,15 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 420">
-  <g transform="rotate(-12 225 210)" stroke="#142152" stroke-linejoin="round" stroke-width="7">
-    <path fill="#d48a24" d="M140 183Q117 138 144 54Q196 148 265 163L203 211Z"/>
-    <path fill="#213cbb" d="M124 213Q114 297 182 354Q170 295 215 268L217 215Z"/>
-    <path fill="#142152" d="M81 226C85 131 203 136 291 177L377 200Q315 269 199 284Q87 312 81 226Z"/>
-    <path fill="#ffbf3e" d="M62 226C41 126 163 106 258 153Q345 195 417 135Q377 239 207 224C162 124 90 164 62 226Z"/>
-    <path fill="#ffdf81" stroke="none" d="M70 182Q97 105 251 155Q132 132 70 182Z"/>
-    <ellipse cx="136" cy="235" rx="56" ry="68" transform="rotate(32 136 235)" fill="#284cdd"/>
-    <ellipse cx="125" cy="242" rx="36" ry="49" transform="rotate(32 125 242)" fill="#41e0fa"/>
-    <ellipse cx="116" cy="246" rx="17" ry="25" transform="rotate(32 116 246)" fill="#142152" stroke="none"/>
-    <path fill="#ffbf3e" d="M219 213C263 235 345 228 393 212Q350 268 279 277Q229 294 228 362Q175 292 219 213Z"/>
-    <path fill="#d48a24" stroke="none" d="M222 345Q210 276 271 260Q322 254 378 221Q340 264 277 274Q231 288 222 345Z"/>
-    <path fill="#284cdd" d="M214 177C244 179 289 214 357 185Q304 237 236 210Z"/>
+  <g transform="translate(220 213) rotate(33) scale(1.13)" fill="#ffca55" stroke="#13204c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Dorsal vane and neck -->
+    <path d="M-23-33V-91H1L26-33Z"/>
+    <path d="M-78-98Q-14-129 66-102Q53-82 21-82H-28Q-55-82-78-98Z"/>
+    <path d="M-57-99Q-6-114 47-101Q25-95-4-95Z" fill="#fff1ab" stroke="none"/>
+    <!-- Short rear housing -->
+    <path d="M-145 15Q-110-4-90-21L-65 48Q-119 49-145 15Z" fill="#213db5"/>
+    <path d="M-101 39C-117-13-86-45-36-25L-5 5L-9 49Q-77 68-101 39Z" fill="#2144ca"/>
+    <path d="M-104 15Q-104-41-34-29Q-57-15-52 15Z"/>
+    <path d="M-52-5H9V48H-52Z" fill="#203eb0"/>
+    <path d="M-104 34Q-109 21-106 5H-6V23H-86Q-99 23-104 34Z"/>
+    <path d="M-41 72Q13 112 86 87L45 54Z"/>
+    <!-- Main shell and concentric optical assembly -->
+    <path d="M91-64H50C-32-64-39 94 52 94H91Z" fill="#e69a29"/>
+    <path d="M14 8Q20-37 51-58H82L56 8Z" fill="#ffd66d" stroke="none"/>
+    <path d="M65-63C-4-63-4 93 65 93" stroke="#13204c" fill="none"/>
+    <ellipse cx="92" cy="15" rx="57" ry="79"/>
+    <ellipse cx="102" cy="15" rx="49" ry="66" fill="#244bc9"/>
+    <path d="M60 4Q64-37 98-44Q76-21 75 4Z" fill="#87dfff" stroke="none"/>
+    <ellipse cx="123" cy="15" rx="35" ry="47" fill="#111f51"/>
+    <ellipse cx="132" cy="15" rx="29" ry="42"/>
+    <ellipse cx="137" cy="15" rx="14" ry="23" fill="#142152" stroke="none"/>
+    <ellipse cx="141" cy="10" rx="6" ry="10" fill="#54e1ff" stroke="none"/>
   </g>
 </svg>
