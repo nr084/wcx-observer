@@ -13,11 +13,6 @@ const repo='https://github.com/nr084/wcx-observer', home='https://nr084.github.i
 const version='2.0', zip=repo+'/releases/latest/download/wcx_Observer_'+version+'.zip'
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const credit='© '+new Date().getFullYear()+' nr084'
-const rings=Array.from({length:48},(_,i)=>{
-  const t=i/47
-  return `<ellipse cx="225" cy="210" rx="${188-104*t}" ry="${164-139*t}" transform="rotate(${-46+t*141} 225 210)"/>`
-}).join('')
-writeFileSync('site/orbit.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 420" fill="none"><g stroke="#203ad4" stroke-width="1.5">${rings}</g><circle cx="225" cy="210" r="13" fill="#203ad4"/></svg>`)
 for(const lang of [0,1]){
   const t=(a,b)=>lang?b:a
   const root=t('./','../'), locale=t('en','ru')
@@ -50,12 +45,12 @@ for(const lang of [0,1]){
 <meta name="description" content="${lead}">
 <link rel="alternate" hreflang="en" href="${home}">
 <link rel="alternate" hreflang="ru" href="${home}ru/">
-<link rel="icon" href="${root}orbit.svg">
+<link rel="icon" href="${root}observer-mark.svg">
 <link rel="stylesheet" href="${root}style.css">
 <script defer src="${root}filter.js"></script>
 </head>
 <body id="top">
-<header><a class="brand" href="#top"><i></i>WCX-Observer</a>
+<header><a class="brand" href="#top"><img src="${root}observer-mark.svg" width="34" height="34" alt="">WCX-Observer</a>
 <nav aria-label="${t('Language','Язык')}"><a lang="en" ${lang?'':'aria-current="page"'} href="${root}index.html">English</a><a lang="ru" ${lang?'aria-current="page"':''} href="${root}ru/index.html">Русский</a></nav>
 <a class="github" href="${repo}">GitHub ↗</a></header>
 <main>
@@ -65,7 +60,7 @@ for(const lang of [0,1]){
 <p>${lead}</p>
 <div class="actions"><a class="button" href="${zip}"><span>↓</span> ${download}</a><a href="#formats">${title} ↓</a></div>
 <div class="spec">v${version} &nbsp; · &nbsp; Windows x86 / x64 &nbsp; · &nbsp; ${t('1.5 MiB','1,5 МБ')}</div></div>
-<img src="${root}orbit.svg" width="450" height="420" alt="">
+<img src="${root}observer.svg" width="450" height="420" alt="">
 </section>
 <section class="start"><div><h2>${t('Getting started','Как пользоваться')}</h2><p>${install}</p><p>${note}</p></div>
 <dl>${keys.map(([k,v])=>`<div><dt><kbd>${k}</kbd></dt><dd>${v}</dd></div>`).join('')}</dl></section>
