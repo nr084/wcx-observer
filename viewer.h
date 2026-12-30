@@ -32,7 +32,7 @@ typedef struct Archive {
     // Keep CanYouHandleThisFile probes bounded on slow or malformed inputs.
     u64 probe_bytes;
     unsigned probe_ops;
-    ULONGLONG probe_deadline;
+    WcxTick probe_start;
     char name[32];
     wchar_t ishield_name[1024];
     char info[8192];
@@ -50,7 +50,7 @@ static int read_at(Archive *a,u64 pos,void *data,size_t n) {
     if (!n) return 1;
     if (a->probe) {
         if (++a->probe_ops>500000 || (u64)n>a->probe_bytes ||
-            GetTickCount64()>a->probe_deadline) return 0;
+            (WcxTick)(wcx_ticks()-a->probe_start)>2500) return 0;
         a->probe_bytes-=(u64)n;
     }
     if (a->image) {

@@ -26,6 +26,9 @@ h1{font:500 clamp(42px,7.65vw,103px)/1.08 Georgia,serif;letter-spacing:-.041em;m
 .button span{margin-right:8px;font-size:20px}
 .button:hover{background:#152799;color:white}
 .spec{color:#585b64}
+.xp{margin-top:20px;font-size:15px;max-width:31em}
+.xp a{font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.xp span{display:block;color:#585b64;margin-top:5px;font-size:14px}
 .start{border-block:1px solid var(--ink);grid-template-columns:49% 42%;gap:9%;padding:48px 0}
 h2{font:normal clamp(32px,3.8vw,52px)/1.12 Georgia,serif;letter-spacing:-.045em}
 .start p{margin-top:16px}

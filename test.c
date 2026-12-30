@@ -54,9 +54,9 @@ int wmain(int argc,wchar_t **argv) {
         return 0;
     }
     if (!wcscmp(argv[3],L"probe-only")) {
-        ULONGLONG start=GetTickCount64();
+        DWORD start=GetTickCount();
         for (int i=0;i<100;i++) assert(!CanYouHandleThisFileW(argv[2]));
-        ULONGLONG elapsed=GetTickCount64()-start;
+        DWORD elapsed=GetTickCount()-start;
         wprintf(L"100 negative probes: %llu ms\n",(unsigned long long)elapsed);
         assert(elapsed<5000);
         FreeLibrary(dll);

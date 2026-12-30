@@ -76,7 +76,7 @@ static Archive *open_internal(OpenData *d,int probe) {
                 a->probe=probe;
                 a->probe_bytes=32ULL*1024*1024;
                 a->probe_ops=0;
-                a->probe_deadline=probe?GetTickCount64()+2500:0;
+                a->probe_start=probe?wcx_ticks():0;
                 d->result=identify(a);
                 wcx_debugf(L"open probe=%d length=%llu result=%d",probe,
                            (unsigned long long)a->length,d->result);

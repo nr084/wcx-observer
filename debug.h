@@ -3,12 +3,11 @@
 #ifndef WCX_OBSERVER_DEBUG_H
 #define WCX_OBSERVER_DEBUG_H
 
-#include <windows.h>
+#include "platform.h"
 #include <wchar.h>
 #include <stdarg.h>
 
 static volatile LONG wcx_debug_state=-1;
-static SRWLOCK wcx_debug_lock=SRWLOCK_INIT;
 
 static int wcx_debug_enabled(void) {
     LONG state=InterlockedCompareExchange(&wcx_debug_state,-1,-1);
@@ -38,13 +37,13 @@ static void wcx_debugf(const wchar_t *format,...) {
                                          (DWORD)(sizeof path/sizeof *path));
     if (!length || length>=sizeof path/sizeof *path) return;
     char utf8[8192];
-    int utf8_bytes=WideCharToMultiByte(CP_UTF8,WC_ERR_INVALID_CHARS,message,n,
+    int utf8_bytes=WideCharToMultiByte(CP_UTF8,WCX_UTF8_FLAGS,message,n,
                                        utf8,(int)sizeof utf8,NULL,NULL);
     if (utf8_bytes<=0) {
         utf8_bytes=WideCharToMultiByte(CP_UTF8,0,message,n,utf8,(int)sizeof utf8,NULL,NULL);
     }
     if (utf8_bytes<=0) return;
-    AcquireSRWLockExclusive(&wcx_debug_lock);
+    wcx_lock(&wcx_debug_lock);
     HANDLE file=CreateFileW(path,FILE_APPEND_DATA,FILE_SHARE_READ|FILE_SHARE_WRITE,
                             NULL,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
     if (file!=INVALID_HANDLE_VALUE) {
@@ -58,7 +57,7 @@ static void wcx_debugf(const wchar_t *format,...) {
         WriteFile(file,"\r\n",2,&written,NULL);
         CloseHandle(file);
     }
-    ReleaseSRWLockExclusive(&wcx_debug_lock);
+    wcx_unlock(&wcx_debug_lock);
 }
 
 #endif

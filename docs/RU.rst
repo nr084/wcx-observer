@@ -3,6 +3,8 @@ WCX-Observer 2.1
 
 `English <https://github.com/nr084/wcx-observer>`_  ·  `Сайт <https://nr084.github.io/wcx-observer/ru/>`_  ·  `Скачать ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.1.zip>`_  ·  `Благодарности <#благодарности>`__
 
+`Скачать ZIP для Windows XP SP3 (x86) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.1_winxp.zip>`_ — Нужны SSE2 и 32-битный Total Commander. Проверено только на современной Windows.
+
 Плагин только для чтения · Total Commander
 
 Открывайте установщики, образы дисков и архивы в Total Commander. Извлекайте отдельные файлы без запуска установки и монтирования диска.
@@ -337,6 +339,10 @@ PDF Association описала механизм ссылок на вложенн
 `LLVM-MinGW <https://github.com/mstorsjo/llvm-mingw>`_
 
 Martin Storsjö и сообщества LLVM-MinGW, LLVM, Clang и MinGW-w64 создали инструменты, которыми подготовлены обе версии плагина для Windows.
+
+`LLVM-MinGW XP <https://github.com/mon/llvm-mingw-xp>`_
+
+Для отдельной 32-битной версии под XP используются инструменты с поддержкой MSVCRT, которые развивают mon и участники LLVM-MinGW XP.
 
 `pycdlib <https://github.com/clalancette/pycdlib>`_
 

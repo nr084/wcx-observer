@@ -2,18 +2,15 @@
 param(
     [string]$Samples,
     [switch]$Imapi,
+    [switch]$WinXP,
     [string]$AdvancedSample
 )
 $ErrorActionPreference='Stop'
 
 $root=Split-Path -Parent $PSScriptRoot
-$forward=@()
-if ($PSBoundParameters.ContainsKey('Samples')) { $forward+=@('-Samples',$Samples) }
-if ($Imapi) { $forward+='-Imapi' }
-if ($PSBoundParameters.ContainsKey('AdvancedSample')) { $forward+=@('-AdvancedSample',$AdvancedSample) }
 
 try {
-    & (Join-Path $root 'build.ps1') @forward
+    & (Join-Path $root 'build.ps1') @PSBoundParameters
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
     exit 0
 } catch {

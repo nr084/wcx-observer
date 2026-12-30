@@ -8,7 +8,7 @@ static FILE *rpm_scratch(void) {
     if (!n || n>=MAX_PATH-72) return NULL;
     for (unsigned i=0;i<16;i++) {
         swprintf(path,MAX_PATH,L"%lswcx-rpm-%lx-%lx-%llx-%u.tmp",dir,GetCurrentProcessId(),
-                 GetCurrentThreadId(),(unsigned long long)GetTickCount64(),i);
+                 GetCurrentThreadId(),(unsigned long long)wcx_ticks(),i);
         HANDLE h=CreateFileW(path,GENERIC_READ|GENERIC_WRITE|DELETE,0,NULL,CREATE_NEW,
                              FILE_ATTRIBUTE_TEMPORARY|FILE_FLAG_DELETE_ON_CLOSE,NULL);
         if (h==INVALID_HANDLE_VALUE) {

@@ -72,6 +72,9 @@ const credits = [
     ['LLVM-MinGW','https://github.com/mstorsjo/llvm-mingw',
       'Martin Storsjö and the LLVM-MinGW, LLVM, Clang and MinGW-w64 communities provide the tools behind both Windows editions of the plugin.',
       'Martin Storsjö и сообщества LLVM-MinGW, LLVM, Clang и MinGW-w64 создали инструменты, которыми подготовлены обе версии плагина для Windows.'],
+    ['LLVM-MinGW XP','https://github.com/mon/llvm-mingw-xp',
+      'The separate 32-bit XP edition uses the MSVCRT toolchain maintained by mon and the LLVM-MinGW XP contributors.',
+      'Для отдельной 32-битной версии под XP используются инструменты с поддержкой MSVCRT, которые развивают mon и участники LLVM-MinGW XP.'],
     ['pycdlib','https://github.com/clalancette/pycdlib',
       'Chris Lalancette and the pycdlib contributors made it possible to generate the UDF 2.60 image used in our tests.',
       'Chris Lalancette и участники pycdlib создали библиотеку, с помощью которой мы подготовили тестовый образ UDF 2.60.']

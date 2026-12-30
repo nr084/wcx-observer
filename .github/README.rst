@@ -3,6 +3,8 @@ WCX-Observer 2.1
 
 `Русский <https://github.com/nr084/wcx-observer/blob/main/docs/RU.rst>`_  ·  `Website <https://nr084.github.io/wcx-observer/>`_  ·  `Download ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.1.zip>`_  ·  `Acknowledgements <#acknowledgements>`__
 
+`Download ZIP for Windows XP SP3 (x86) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.1_winxp.zip>`_ — Requires SSE2 and 32-bit Total Commander. Tested on modern Windows only.
+
 Read-only plugin · Total Commander
 
 Browse installers, disk images and archives in Total Commander. Extract individual files without running setup or mounting a drive.
@@ -337,6 +339,10 @@ Development and testing
 `LLVM-MinGW <https://github.com/mstorsjo/llvm-mingw>`_
 
 Martin Storsjö and the LLVM-MinGW, LLVM, Clang and MinGW-w64 communities provide the tools behind both Windows editions of the plugin.
+
+`LLVM-MinGW XP <https://github.com/mon/llvm-mingw-xp>`_
+
+The separate 32-bit XP edition uses the MSVCRT toolchain maintained by mon and the LLVM-MinGW XP contributors.
 
 `pycdlib <https://github.com/clalancette/pycdlib>`_
 

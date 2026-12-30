@@ -6,7 +6,7 @@ $files|ForEach-Object -Parallel {
  $file=$_
  $obj=Join-Path $using:objs.FullName ($file.Replace('\','_')+'.o')
  if(!(Test-Path $obj)){
- & $using:cc -w -O2 -ffunction-sections -fdata-sections -DUNICODE -D_UNICODE -DNDEBUG -DWIN32 -D_LIB -D__SYS_ZLIB -D__SYS_BZLIB -I $using:z -I $using:bz -c (Join-Path $using:storm $file) -o $obj 2>&1 |ForEach-Object {"$_"}
+ & $using:cc $using:targetFlags -w -O2 -ffunction-sections -fdata-sections -DUNICODE -D_UNICODE -DNDEBUG -DWIN32 -D_LIB -D__SYS_ZLIB -D__SYS_BZLIB -I $using:z -I $using:bz -c (Join-Path $using:storm $file) -o $obj 2>&1 |ForEach-Object {"$_"}
  }
 } -ThrottleLimit 6
 if((Get-ChildItem "$objs\*.o").Count -ne $files.Count){throw 'Storm compilation failed'}
@@ -37,10 +37,10 @@ $unitsList|ForEach-Object -Parallel {
  $file=$_
  $obj=Join-Path $using:seven.FullName ((Split-Path $file -Leaf)+'.o')
  if(!(Test-Path $obj)){
- & $using:cc -w -O2 -ffunction-sections -fdata-sections -DZ7_ST -DZ7_EXTRACT_ONLY -DUNICODE -D_UNICODE -c $file -o $obj 2>&1 |ForEach-Object {"$_"}
+ & $using:cc $using:targetFlags -w -O2 -ffunction-sections -fdata-sections -DZ7_ST -DZ7_EXTRACT_ONLY -DUNICODE -D_UNICODE -c $file -o $obj 2>&1 |ForEach-Object {"$_"}
  }
 } -ThrottleLimit 6
 if((Get-ChildItem "$seven\*.o").Count -ne $unitsList.Count){throw 'SDK compilation failed'}
 $seven="$work\sdk-$arch"
-& "$prefix-clang++.exe" -w -O2 -DZ7_ST -DZ7_EXTRACT_ONLY -DUNICODE -D_UNICODE -I "$sdk\CPP" -c sdk.cpp -o "$work\sdk-$arch.o"
+& "$prefix-clang++.exe" @targetFlags -w -O2 -DZ7_ST -DZ7_EXTRACT_ONLY -DUNICODE -D_UNICODE -I "$sdk\CPP" -c sdk.cpp -o "$work\sdk-$arch.o"
 if($LASTEXITCODE){throw 'adapter'}

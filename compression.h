@@ -16,10 +16,12 @@ static int blast_output(void *ctx,byte *p,unsigned n) {
     b->len+=n;
     return 0;
 }
+#ifndef WCX_WINXP
 static SRWLOCK blast_lock=SRWLOCK_INIT;
+#endif
 static int explode_dcl(byte *p,unsigned n,Buffer *b) {
-    AcquireSRWLockExclusive(&blast_lock);
+    wcx_lock(&blast_lock);
     int rc=blast(empty_input,NULL,blast_output,b,&n,&p);
-    ReleaseSRWLockExclusive(&blast_lock);
+    wcx_unlock(&blast_lock);
     return rc==0;
 }

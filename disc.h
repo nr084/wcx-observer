@@ -163,8 +163,19 @@ static unsigned path_slot(Disc *d,const wchar_t *path,unsigned mask) {
     unsigned hash=2166136261u;
     for (const wchar_t *s=folded;*s;s++) hash=(hash^*s)*16777619u;
     unsigned i=hash&mask;
-    while (d->slots[i] && CompareStringOrdinal(d->files[d->slots[i]-1].path,-1,path,-1,TRUE)!=CSTR_EQUAL)
+    while (d->slots[i]) {
+        const wchar_t *other=d->files[d->slots[i]-1].path;
+#ifdef WCX_WINXP
+        // Match the exact case folding used by the hash, including non-ASCII names.
+        wchar_t key[1024];
+        wcscpy(key,other);
+        CharUpperBuffW(key,(DWORD)wcslen(key));
+        if (!wcscmp(key,folded)) break;
+#else
+        if (CompareStringOrdinal(other,-1,path,-1,TRUE)==CSTR_EQUAL) break;
+#endif
         i=(i+1)&mask;
+    }
     return i;
 }
 

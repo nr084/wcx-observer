@@ -1,12 +1,24 @@
-param([string]$Samples,[switch]$Imapi,[string]$AdvancedSample)
+param([string]$Samples,[switch]$Imapi,[string]$AdvancedSample,[switch]$WinXP,[switch]$VerifyOnly)
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $tools=New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot '.tools') -Force
-$releaseName='wcx_Observer_2.1.zip'
+$standardName='wcx_Observer_2.1.zip'
+$releaseName=$standardName
 $cache=New-Item -ItemType Directory -Path (Join-Path $tools.FullName 'cache') -Force
 $toolchains=New-Item -ItemType Directory -Path (Join-Path $tools.FullName 'toolchains') -Force
 . (Join-Path $PSScriptRoot 'ci\prepare-toolchain.ps1')
-$bin=Get-LlvmMingwToolchain -ToolchainsRoot $toolchains.FullName -Verbose
+$targets=@('i686','x86_64')
+$targetFlags=@()
+$targetLink=@()
+if ($WinXP) {
+    $bin=Get-XpToolchain -ToolchainsRoot $toolchains.FullName
+    $targets=@('i686')
+    $releaseName=$releaseName.Replace('.zip','_winxp.zip')
+    $targetFlags=@('-DWCX_WINXP','-D_WIN32_WINNT=0x0501','-DWINVER=0x0501','-DPSAPI_VERSION=1')
+    $targetLink=@('-Wl,--major-os-version=5,--minor-os-version=1,--major-subsystem-version=5,--minor-subsystem-version=1')
+} else {
+    $bin=Get-LlvmMingwToolchain -ToolchainsRoot $toolchains.FullName -Verbose
+}
 $work=(New-Item -ItemType Directory -Path (Join-Path $tools.FullName ('.build-'+[guid]::NewGuid()))).FullName
 $before=$env:TEMP
 $previousTmp=$env:TMP
@@ -55,7 +67,8 @@ try {
     Invoke-Checked tar.exe @('-xf',$sevenSource,'-C',$sdk,'C','CPP','DOC')
     $lz="$sdk\C"
     $sources='uncompr','adler32','crc32','inflate','inffast','inftrees','zutil' | ForEach-Object { "$z\$_.c" }
-    $sources+=@("$udf\src\udfread.c","$udf\src\ecma167.c","$udf\src\default_blockinput.c")
+    $sources+=@("$udf\src\ecma167.c","$udf\src\default_blockinput.c")
+    if (!$WinXP) { $sources+="$udf\src\udfread.c" }
     $sources+=@("$z\contrib\blast\blast.c")
     $sources+=@("blocksort","huffman","crctable","randtable","compress","decompress" | ForEach-Object { "$bz\$_.c" })
     $sources+=@("$lz\LzmaDec.c","$lz\Lzma2Dec.c")
@@ -63,26 +76,33 @@ try {
     @("#define BUILD_DATE ""$($date.ToString('yyyy-MM-dd'))""","#define BUILD_YEAR ""$($date.Year)""") |
         Set-Content "$work\date.h" -Encoding ascii
     $stage=New-Item -ItemType Directory "$work\stage"
-    foreach ($arch in 'i686','x86_64') {
+    foreach ($arch in $targets) {
         $prefix="$bin\$arch-w64-mingw32"
         $file='WCX-Observer.wcx'
         if ($arch -eq 'x86_64') { $file+='64' }
         Invoke-Checked "$prefix-windres.exe" @('-I',$work,'version.rc',"$work\version.o")
-        $flags=@('-std=c17','-Wall','-Wextra','-Werror','-O2','-fstack-protector-strong')
+        $flags=$targetFlags+@('-std=c17','-Wall','-Wextra','-Werror','-O2','-fstack-protector-strong')
         . "$PSScriptRoot\dependencies.ps1"
         $codecs=New-Item -ItemType Directory "$work\codecs-$arch"
         Push-Location $codecs
         try {
-            Invoke-Checked "$prefix-clang.exe" (@('-O2','-c','-I',$z,'-I',"$udf\src",'-I',$bz,'-I',$lz,'-DHAVE_FCNTL_H=1')+$sources+@("$bz\bzlib.c","$z\deflate.c","$z\trees.c"))
+            Invoke-Checked "$prefix-clang.exe" ($targetFlags+@('-O2','-c','-I',$z,'-I',"$udf\src",'-I',$bz,'-I',$lz,'-DHAVE_FCNTL_H=1')+$sources+@("$bz\bzlib.c","$z\deflate.c","$z\trees.c"))
+            if ($WinXP) {
+                Invoke-Checked "$prefix-clang.exe" ($targetFlags+@('-O2','-c','-DHAVE_FCNTL_H=1','-include',"$PSScriptRoot\ci\udf-xp.h","$udf\src\udfread.c"))
+            }
             Invoke-Checked "$bin\llvm-ar.exe" (@('rcs',"$work\codecs-$arch.a")+(Get-ChildItem *.o).FullName)
         } finally { Pop-Location }
         $inc=@('-DUNICODE','-D_UNICODE','-isystem',"$storm\src",'-I',$z,'-I',"$udf\src",'-I',"$z\contrib\blast",'-I',$bz,'-I',$lz)
-        Invoke-Checked "$prefix-clang++.exe" @('-std=c++17','-O2','-w','-DUNICODE','-D_UNICODE','-I',"$PSScriptRoot",'-I',$z,'-I',"$z\contrib\blast",'-c',"$PSScriptRoot\ishield.cpp",'-o',"$work\ishield-$arch.o")
+        Invoke-Checked "$prefix-clang++.exe" ($targetFlags+@('-std=c++17','-O2','-w','-DUNICODE','-D_UNICODE','-I',"$PSScriptRoot",'-I',$z,'-I',"$z\contrib\blast",'-c',"$PSScriptRoot\ishield.cpp",'-o',"$work\ishield-$arch.o"))
         $objects=@("$work\version.o","$work\sdk-$arch.o","$work\ishield-$arch.o")+(Get-ChildItem "$seven\*.o").FullName
+        if ($WinXP) { $objects+='winxp.c' }
         $libs=@("$work\storm-$arch.a","$work\codecs-$arch.a",'-lwininet','-lcabinet','-lmsi','-loleaut32','-lole32','-luuid','-lc++','-static')
-        Invoke-Checked "$prefix-clang.exe" ($flags+$inc+@('-DHAVE_FCNTL_H=1','-shared','-s','-Wl,--kill-at','wcx.c','-o',"$stage\$file")+$objects+$libs)
+        Invoke-Checked "$prefix-clang.exe" ($flags+$targetLink+$inc+@('-DHAVE_FCNTL_H=1','-shared','-s','-Wl,--kill-at','wcx.c','-o',"$stage\$file")+$objects+$libs)
 
-        Invoke-Checked "$prefix-clang.exe" ($flags+@('-municode','test.c','-o',"$work\test.exe"))
+        if ($WinXP) {
+            & "$PSScriptRoot\ci\check-xp.ps1" -Reader "$bin\llvm-readobj.exe" -Plugin "$stage\$file"
+        }
+        Invoke-Checked "$prefix-clang.exe" ($flags+$targetLink+@('-municode','test.c','-lpsapi','-o',"$work\test.exe"))
         $out=New-Item -ItemType Directory "$work\$arch"
         & "$PSScriptRoot\synthetic.ps1" "$work\test.exe" "$stage\$file" $out.FullName
         $fixture=New-Item -ItemType Directory "$out\storm"
@@ -126,6 +146,21 @@ try {
     }
     Copy-Item NOTICE.txt "$stage\license.txt"
     Copy-Item pluginst.inf,README.txt,COPYING -Destination $stage
+    if ($WinXP) {
+        $inf=(Get-Content pluginst.inf -Raw).Replace(' (Observer)', ' (Windows XP SP3 x86)').Replace('defaultdir=WCX-Observer','defaultdir=WCX-Observer-XP')
+        [IO.File]::WriteAllText("$stage\pluginst.inf",$inf,[Text.Encoding]::ASCII)
+        $manual=$manual.Replace($standardName,$releaseName).Replace('Windows  |  x86 и x64','Windows XP SP3 x86, SSE2').Replace('Windows x86 и x64','Windows XP SP3 x86, SSE2')
+        $manual=$manual.Replace('WCX-Observer.wcx и WCX-Observer.wcx64 в одну папку','WCX-Observer.wcx в отдельную папку')
+        $manual=$manual -replace ' Версию для\r\n    своей разрядности Total Commander выберет автоматически\.',''
+        $manual=$manual.Replace('наличие обеих версий плагина в одной папке','путь к файлу WCX-Observer.wcx')
+        $manual=$manual.Replace('Проверки выпуска на каждой архитектуре','Проверки 32-битного модуля на современной Windows')
+        $manual=$manual.Replace('Интерфейс Total Commander отдельно не тестировался.', 'Запуск в Windows XP и интерфейсе Total Commander не проверялся.')
+        if ($manual.Contains($standardName) -or $manual -match 'wcx64|x64' -or !$manual.Contains($releaseName)) {
+            throw 'Unexpected installation instructions for XP'
+        }
+        [IO.File]::WriteAllText("$stage\README.txt",$manual,[Text.UTF8Encoding]::new($true))
+    }
+    if ($VerifyOnly) { return }
     New-Item -ItemType Directory dist -Force | Out-Null
     $releasePath=Join-Path $PSScriptRoot (Join-Path 'dist' $releaseName)
     Remove-Item -LiteralPath (Join-Path $PSScriptRoot 'dist\WCX-Observer.zip') -Force -ErrorAction SilentlyContinue

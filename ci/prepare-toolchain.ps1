@@ -77,3 +77,21 @@ function Get-LlvmMingwToolchain {
     }
     return $llvmBin.DirectoryName
 }
+
+function Get-XpToolchain {
+    param([Parameter(Mandatory)][string]$ToolchainsRoot)
+    $id='llvm-mingw-xp-23.1.5'
+    $name="$id-msvcrt-x86_64"
+    $sha='8DBEF7EEA2826A9203A46F88AFB372A2BC006CF90474784E87EDDBA2EB4588E7'
+    $zip=Join-Path $ToolchainsRoot "$name.zip"
+    $bin=Join-Path $ToolchainsRoot "$name\bin"
+    if (!(Test-Path $zip) -or (Get-FileHash $zip).Hash -ne $sha) {
+        Invoke-ToolchainCommand curl.exe @('-fsSL','--retry','3',
+            "https://github.com/mon/llvm-mingw-xp/releases/download/$id/$name.zip",'-o',$zip)
+        if ((Get-FileHash $zip).Hash -ne $sha) { throw 'Bad LLVM-MinGW XP checksum' }
+    }
+    if (!(Test-Path "$bin\i686-w64-mingw32-clang.exe")) {
+        Invoke-ToolchainCommand tar.exe @('-xf',$zip,'-C',$ToolchainsRoot)
+    }
+    return $bin
+}
