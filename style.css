@@ -68,3 +68,10 @@ footer{font-size:13px}.spec{font-size:12px}
 }
 @media(max-width:530px){.github{display:none}.hero img{width:15%}.actions{gap:14px}.button{padding:10px 12px}.button span{margin:0}i{width:20px;height:20px}}
 @media(max-width:360px){.brand i{display:none}.hero img{display:none}small{max-width:none}}
+#credits{border-top:1px solid var(--ink);padding:56px 0 16px}
+#credits>p{max-width:60ch;margin-top:18px;font-size:19px}
+#credits h3{margin-top:42px}
+.ack{display:grid;grid-template-columns:26% 1fr;gap:5%;border-top:1px solid var(--line);padding:20px 0}
+.ack a,aside a[href="#credits"]{color:var(--blue)}
+.ack a:hover{text-decoration:underline}
+@media(max-width:740px){.ack{display:block}}
