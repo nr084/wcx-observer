@@ -1,7 +1,7 @@
-WCX-Observer 2.0
+WCX-Observer 2.1
 ===================
 
-`Русский <https://github.com/nr084/wcx-observer/blob/main/docs/RU.rst>`_  ·  `Website <https://nr084.github.io/wcx-observer/>`_  ·  `Download ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.0.zip>`_  ·  `Acknowledgements <#acknowledgements>`__
+`Русский <https://github.com/nr084/wcx-observer/blob/main/docs/RU.rst>`_  ·  `Website <https://nr084.github.io/wcx-observer/>`_  ·  `Download ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.1.zip>`_  ·  `Acknowledgements <#acknowledgements>`__
 
 Read-only plugin · Total Commander
 
@@ -50,7 +50,7 @@ Reads the ADVINSTSFX directory in EXE files with 32-bit offsets. For a CAB over 
 
 **NSIS**
 
-Detects the Nullsoft header after the PE sections and delegates the archive to the built-in 7-Zip 26.06 NSIS reader. The installer script never runs.
+Detects the Nullsoft header after the PE sections and delegates the archive to the built-in 7-Zip 26.07 NSIS reader. The installer script never runs.
 
 **install4j**
 
@@ -288,7 +288,7 @@ Libraries in the plugin
 
 Ladislav Zezula and contributors made it possible to list and extract Blizzard MPQ archives. We use the copy distributed with Observer.
 
-`7-Zip & LZMA SDK <https://www.7-zip.org/>`_
+`7-Zip 26.07 & LZMA SDK <https://github.com/ip7z/7zip/releases/tag/26.07>`_
 
 Igor Pavlov and the 7-Zip contributors wrote the LZMA and LZMA2 decoders and the handlers we use for NSIS, UDF, LZH, virtual disks and filesystems. The LZFSE decoder in 7-Zip draws on work by Apple.
 

@@ -1,7 +1,7 @@
-WCX-Observer 2.0
+WCX-Observer 2.1
 ===================
 
-`English <https://github.com/nr084/wcx-observer>`_  ·  `Сайт <https://nr084.github.io/wcx-observer/ru/>`_  ·  `Скачать ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.0.zip>`_  ·  `Благодарности <#благодарности>`__
+`English <https://github.com/nr084/wcx-observer>`_  ·  `Сайт <https://nr084.github.io/wcx-observer/ru/>`_  ·  `Скачать ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.1.zip>`_  ·  `Благодарности <#благодарности>`__
 
 Плагин только для чтения · Total Commander
 
@@ -50,7 +50,7 @@ Windows Installer открывает базу для чтения. В Streams н
 
 **NSIS**
 
-Ищет заголовок Nullsoft после секций PE и передаёт архив встроенному обработчику NSIS из 7-Zip 26.06. Сценарий установки не выполняется.
+Ищет заголовок Nullsoft после секций PE и передаёт архив встроенному обработчику NSIS из 7-Zip 26.07. Сценарий установки не выполняется.
 
 **install4j**
 
@@ -288,7 +288,7 @@ Microsoft предоставила интерфейсы Windows Installer и Cab
 
 Ladislav Zezula и участники StormLib создали библиотеку для просмотра и извлечения архивов Blizzard MPQ. Мы используем её версию из проекта Observer.
 
-`7-Zip & LZMA SDK <https://www.7-zip.org/>`_
+`7-Zip 26.07 & LZMA SDK <https://github.com/ip7z/7zip/releases/tag/26.07>`_
 
 Igor Pavlov и участники 7-Zip разработали декодеры LZMA и LZMA2, а также обработчики NSIS, UDF, LZH, виртуальных дисков и файловых систем. В декодере LZFSE из состава 7-Zip использованы разработки Apple.
 

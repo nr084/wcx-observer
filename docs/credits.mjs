@@ -35,7 +35,7 @@ const credits = [
     ['StormLib','https://github.com/ladislav-zezula/StormLib',
       'Ladislav Zezula and contributors made it possible to list and extract Blizzard MPQ archives. We use the copy distributed with Observer.',
       'Ladislav Zezula и участники StormLib создали библиотеку для просмотра и извлечения архивов Blizzard MPQ. Мы используем её версию из проекта Observer.'],
-    ['7-Zip & LZMA SDK','https://www.7-zip.org/',
+    ['7-Zip 26.07 & LZMA SDK','https://github.com/ip7z/7zip/releases/tag/26.07',
       'Igor Pavlov and the 7-Zip contributors wrote the LZMA and LZMA2 decoders and the handlers we use for NSIS, UDF, LZH, virtual disks and filesystems. The LZFSE decoder in 7-Zip draws on work by Apple.',
       'Igor Pavlov и участники 7-Zip разработали декодеры LZMA и LZMA2, а также обработчики NSIS, UDF, LZH, виртуальных дисков и файловых систем. В декодере LZFSE из состава 7-Zip использованы разработки Apple.'],
     ['zlib & blast','https://github.com/madler/zlib',

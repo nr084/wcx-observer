@@ -2,7 +2,7 @@ param([string]$Samples,[switch]$Imapi,[string]$AdvancedSample)
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $tools=New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot '.tools') -Force
-$releaseName='wcx_Observer_2.0.zip'
+$releaseName='wcx_Observer_2.1.zip'
 $cache=New-Item -ItemType Directory -Path (Join-Path $tools.FullName 'cache') -Force
 $toolchains=New-Item -ItemType Directory -Path (Join-Path $tools.FullName 'toolchains') -Force
 . (Join-Path $PSScriptRoot 'ci\prepare-toolchain.ps1')
@@ -50,10 +50,10 @@ try {
     Invoke-Checked tar.exe @('-xf',"$work\observer.zip",'-C',$work,"Observer-$rev/src/depends/StormLib")
     $obs="$work\Observer-$rev"
     # Compile a static, read-only subset of the 7-Zip SDK.
-    Get-CachedArchive '7zip-26.06.zip' 'https://codeload.github.com/ip7z/7zip/zip/refs/tags/26.06' '7FEECB6526261D2929263B5C0D1CCFC6306D322ED2DDA02809FC97D27236A343' | Out-Null
-    Copy-Item (Join-Path $work '7zip-26.06.zip') "$work\lz.zip" -Force
-    Invoke-Checked tar.exe @('-xf',"$work\lz.zip",'-C',$work,'7zip-26.06/C','7zip-26.06/CPP','7zip-26.06/DOC')
-    $lz="$work\7zip-26.06\C"
+    $sevenSource=Get-CachedArchive '7z2607-src.7z' 'https://github.com/ip7z/7zip/releases/download/26.07/7z2607-src.7z' '15FFD4DDBB2E161C2E42C620BEDD5683767612694E8FF2599C464CBBFDEAD5C0'
+    $sdk=(New-Item -ItemType Directory "$work\7zip-26.07").FullName
+    Invoke-Checked tar.exe @('-xf',$sevenSource,'-C',$sdk,'C','CPP','DOC')
+    $lz="$sdk\C"
     $sources='uncompr','adler32','crc32','inflate','inffast','inftrees','zutil' | ForEach-Object { "$z\$_.c" }
     $sources+=@("$udf\src\udfread.c","$udf\src\ecma167.c","$udf\src\default_blockinput.c")
     $sources+=@("$z\contrib\blast\blast.c")

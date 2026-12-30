@@ -10,7 +10,7 @@ for(const line of readFileSync('docs/formats.txt','utf8').trim().split(/\r?\n/))
   else groups.at(-1).items.push({id,text:[en,ru]})
 }
 const repo='https://github.com/nr084/wcx-observer', home='https://nr084.github.io/wcx-observer/'
-const version='2.0', zip=repo+'/releases/latest/download/wcx_Observer_'+version+'.zip'
+const version='2.1', zip=repo+'/releases/latest/download/wcx_Observer_'+version+'.zip'
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const credit='© '+new Date().getFullYear()+' nr084'
 for(const lang of [0,1]){
@@ -60,7 +60,7 @@ for(const lang of [0,1]){
 <h1>WCX-Observer</h1>
 <p>${lead}</p>
 <div class="actions"><a class="button" href="${zip}"><span>↓</span> ${download}</a><a href="#formats">${title} ↓</a></div>
-<div class="spec">v${version} &nbsp; · &nbsp; Windows x86 / x64 &nbsp; · &nbsp; ${t('1.5 MiB','1,5 МБ')}</div></div>
+<div class="spec">v${version} &nbsp; · &nbsp; Windows x86 / x64 &nbsp; · &nbsp; ${t('1.5 MiB','1,5 МиБ')}</div></div>
 <img src="${root}observer.svg?v=5" width="450" height="420" alt="">
 </section>
 <section class="start"><div><h2>${t('Getting started','Как пользоваться')}</h2><p>${install}</p><p>${note}</p></div>

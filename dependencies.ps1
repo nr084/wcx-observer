@@ -14,7 +14,6 @@ Push-Location $objs
 try {
     Invoke-Checked "$bin\llvm-ar.exe" (@('rcs',"$work\storm-$arch.a")+(Get-ChildItem *.o).Name)
 } finally { Pop-Location }
-$sdk="$work\7zip-26.06"
 $seven=New-Item -ItemType Directory -Force "$work\sdk-$arch"
 $units=@{
  'CPP\Common'='CRC DynLimBuf IntToString MyMap MyString MyVector StringConvert StringToInt UTFConvert Wildcard MyXml'
@@ -42,6 +41,6 @@ $unitsList|ForEach-Object -Parallel {
  }
 } -ThrottleLimit 6
 if((Get-ChildItem "$seven\*.o").Count -ne $unitsList.Count){throw 'SDK compilation failed'}
-$sdk="$work\7zip-26.06";$seven="$work\sdk-$arch"
+$seven="$work\sdk-$arch"
 & "$prefix-clang++.exe" -w -O2 -DZ7_ST -DZ7_EXTRACT_ONLY -DUNICODE -D_UNICODE -I "$sdk\CPP" -c sdk.cpp -o "$work\sdk-$arch.o"
 if($LASTEXITCODE){throw 'adapter'}
