@@ -45,13 +45,13 @@ for(const lang of [0,1]){
 <meta name="description" content="${lead}">
 <link rel="alternate" hreflang="en" href="${home}">
 <link rel="alternate" hreflang="ru" href="${home}ru/">
-<link rel="icon" type="image/png" sizes="32x32" href="${root}favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="${root}favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="${root}favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="${root}favicon-16.png?v=2">
 <link rel="stylesheet" href="${root}style.css">
 <script defer src="${root}filter.js"></script>
 </head>
 <body id="top">
-<header><a class="brand" href="#top"><img src="${root}observer-mark-40.png" sizes="(max-width: 530px) 32px, 40px" srcset="${[32,40,64,80,96,120].map(n=>root+"observer-mark-"+n+".png "+n+"w").join(", ")}" width="40" height="40" alt="">WCX-Observer</a>
+<header><a class="brand" href="#top"><img src="${root}observer-mark-40.png?v=2" sizes="(max-width: 530px) 32px, 40px" srcset="${[32,40,64,80,96,120].map(n=>root+"observer-mark-"+n+".png?v=2 "+n+"w").join(", ")}" width="40" height="40" alt="">WCX-Observer</a>
 <nav aria-label="${t('Language','Язык')}"><a lang="en" ${lang?'':'aria-current="page"'} href="${root}index.html">English</a><a lang="ru" ${lang?'aria-current="page"':''} href="${root}ru/index.html">Русский</a></nav>
 <a class="github" href="${repo}">GitHub ↗</a></header>
 <main>
