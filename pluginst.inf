@@ -1,0 +1,6 @@
+[plugininstall]
+description=WCX-Observer 2.0 (Observer) - Linux packages, disk images, installers, virtual disks, mail and documents
+type=wcx
+file=WCX-Observer.wcx
+defaultdir=WCX-Observer
+defaultextension=Observer

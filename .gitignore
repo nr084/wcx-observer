@@ -1,0 +1,11 @@
+*.[mM][dD]
+.tools/
+dist/
+src/
+*.log
+*.tmp
+*.exe
+*.wcx
+*.wcx64
+__pycache__/
+.env*

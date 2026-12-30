@@ -1,0 +1,35 @@
+name: Keep latest release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release-cleanup
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify the current distribution before removing previous releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GH_REPO/releases"
+          latest=$(gh api "$api/latest")
+          tag=$(jq -r .tag_name <<< "$latest")
+          [[ "$tag" =~ ^v[0-9]+(\.[0-9]+)+$ ]]
+          file="wcx_Observer_${tag#v}.zip"
+          gh release download "$tag" -p "$file"
+          unzip -tq "$file"
+          for entry in WCX-Observer.wcx WCX-Observer.wcx64 pluginst.inf COPYING; do
+            unzip -Z1 "$file" | grep -Fx "$entry"
+          done
+          gh api --paginate "$api" --jq '.[] | select(.draft == false) | .tag_name' > tags
+          while read -r old; do
+            [[ "$old" != "$tag" && "$old" =~ ^v[0-9]+(\.[0-9]+)+$ ]] || continue
+            [[ "$(gh api "$api/latest" --jq .tag_name)" == "$tag" ]]
+            gh release delete "$old" --cleanup-tag --yes
+          done < tags

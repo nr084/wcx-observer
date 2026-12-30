@@ -1,0 +1,27 @@
+DEB plugin for Total Commander.
+Copyright (c) 2002 Alexandre Maximov
+Copyright (c) 2012 Konstantin Vlasov
+
+This plugin allow you to browse debian linux package (*.deb) archives with 
+Windows/Total Commander 4.0 or greater.
+
+    This program is free software; you can redistribute it 
+and/or modify it under the terms of the GNU General Public 
+License as published by the Free Software Foundation; either 
+version 2 of the License, or (at your option) any later version.
+    This program is distributed in the hope that it will be 
+useful, but WITHOUT ANY WARRANTY; without even the implied warranty 
+of MERCHANTABILITY or FITNESS OR A PARTICULAR PURPOSE. See the 
+GNU General Public License for more details.
+    You should have received a copy of the GNU General Public 
+License along with this program; if not, write to the Free 
+Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+
+    Any information about plugin can be found on web site : 
+    http://max.reklam.ru
+
+
+WCX-Observer project note
+--------------------------------
+WCX-Observer keeps the original DEB reader and its GPL-2.0-or-later terms above. Additional read-only handlers and the Windows WCX host are maintained by nr084 and are distributed under the same license. See COPYING for the full GNU GPL v2 text. Source: https://github.com/nr084/wcx-observer
+Third-party notices for StormLib, 7-Zip, bzip2, libudfread and zlib are shipped beside this file.
