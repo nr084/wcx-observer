@@ -45,12 +45,12 @@ for(const lang of [0,1]){
 <meta name="description" content="${lead}">
 <link rel="alternate" hreflang="en" href="${home}">
 <link rel="alternate" hreflang="ru" href="${home}ru/">
-<link rel="icon" href="${root}observer-mark.svg?v=4">
+<link rel="icon" href="${root}observer-mark.svg?v=5">
 <link rel="stylesheet" href="${root}style.css">
 <script defer src="${root}filter.js"></script>
 </head>
 <body id="top">
-<header><a class="brand" href="#top"><img src="${root}observer-mark.svg?v=4" width="34" height="34" alt="">WCX-Observer</a>
+<header><a class="brand" href="#top"><img src="${root}observer-mark.svg?v=5" width="34" height="34" alt="">WCX-Observer</a>
 <nav aria-label="${t('Language','Язык')}"><a lang="en" ${lang?'':'aria-current="page"'} href="${root}index.html">English</a><a lang="ru" ${lang?'aria-current="page"':''} href="${root}ru/index.html">Русский</a></nav>
 <a class="github" href="${repo}">GitHub ↗</a></header>
 <main>
@@ -60,7 +60,7 @@ for(const lang of [0,1]){
 <p>${lead}</p>
 <div class="actions"><a class="button" href="${zip}"><span>↓</span> ${download}</a><a href="#formats">${title} ↓</a></div>
 <div class="spec">v${version} &nbsp; · &nbsp; Windows x86 / x64 &nbsp; · &nbsp; ${t('1.5 MiB','1,5 МБ')}</div></div>
-<img src="${root}observer.svg?v=4" width="450" height="420" alt="">
+<img src="${root}observer.svg?v=5" width="450" height="420" alt="">
 </section>
 <section class="start"><div><h2>${t('Getting started','Как пользоваться')}</h2><p>${install}</p><p>${note}</p></div>
 <dl>${keys.map(([k,v])=>`<div><dt><kbd>${k}</kbd></dt><dd>${v}</dd></div>`).join('')}</dl></section>
