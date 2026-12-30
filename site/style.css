@@ -66,8 +66,8 @@ input{width:100%;margin-top:24px}h4{margin-bottom:8px}
 .group{margin-bottom:42px}aside{font-size:14px}
 footer{font-size:13px}.spec{font-size:12px}
 }
-@media(max-width:530px){.github{display:none}.hero img{width:24%;top:12px}.actions{gap:14px}.button{padding:10px 12px}.button span{margin:0}.brand img{width:26px;height:26px}}
-@media(max-width:360px){.brand img{width:22px;height:22px}.brand{font-size:14px}.hero img{top:18px}small{max-width:72%}}
+@media(max-width:530px){.github{display:none}.hero img{width:24%;top:12px}.actions{gap:14px}.button{padding:10px 12px}.button span{margin:0}.brand img{width:32px;height:32px}}
+@media(max-width:360px){.brand{font-size:14px}.hero img{top:18px}small{max-width:72%}}
 #credits{border-top:1px solid var(--ink);padding:56px 0 16px}
 #credits>p{max-width:60ch;margin-top:18px;font-size:19px}
 #credits h3{margin-top:42px}
