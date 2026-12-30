@@ -1,30 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 420">
-  <g transform="translate(220 213) rotate(33) scale(1.13)" fill="#ffca55" stroke="#13204c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-    <!-- Dorsal vane and neck -->
-    <path d="M-23-33V-91H1L26-33Z"/>
-    <path d="M-78-98Q-14-129 66-102Q53-82 21-82H-28Q-55-82-78-98Z"/>
-    <path d="M-49-99Q-6-113 42-101Q8-89-49-99Z" fill="#45daff" stroke="#13204c" stroke-width="4"/>
-    <!-- Short rear housing -->
-    <path d="M-145 15Q-110-4-90-21L-65 48Q-119 49-145 15Z" fill="#213db5"/>
-    <path d="M-101 39C-117-13-86-45-36-25L-5 5L-9 49Q-77 68-101 39Z" fill="#2144ca"/>
-    <path d="M-104 15Q-104-41-34-29Q-57-15-52 15Z"/>
-    <path d="M-52-5H9V48H-52Z" fill="#203eb0"/>
-    <path d="M-104 34Q-109 21-106 5H-6V23H-86Q-99 23-104 34Z"/>
-    <path d="M-88-8Q-76-20-61-20" stroke="#fff2b0" stroke-width="5" fill="none"/>
-    <path d="M-41 72Q13 112 86 87L45 54Z"/>
-    <!-- Main shell and concentric optical assembly -->
-    <path d="M91-64H50C-32-64-39 94 52 94H91Z" fill="#e69a29"/>
-    <path d="M13 8Q20-40 51-60H79Q47-40 39 8Z" fill="#ffd66d" stroke="none"/>
-    <path d="M26-24Q37-46 54-53" fill="none" stroke="#fff1b1" stroke-width="5"/>
-    <path d="M65-63C-4-63-4 93 65 93" stroke="#13204c" fill="none"/>
-    <ellipse cx="92" cy="15" rx="57" ry="79"/>
-    <ellipse cx="102" cy="15" rx="49" ry="66" fill="#244bc9"/>
-    <path d="M60 4Q64-37 98-44Q76-21 75 4ZM60 12H74L75 21H60Z" fill="#87dfff" stroke="none"/>
-    <ellipse cx="123" cy="15" rx="35" ry="47" fill="#111f51"/>
-    <ellipse cx="132" cy="15" rx="29" ry="42"/>
-    <path d="M111 12Q112-10 129-19" fill="none" stroke="#fff3ba" stroke-width="5"/>
-    <ellipse cx="137" cy="15" rx="14" ry="23" fill="#142152" stroke="none"/>
-    <ellipse cx="138" cy="14" rx="8" ry="14" fill="#54e1ff" stroke="none"/>
-    <circle cx="133" cy="5" r="4.5" fill="#fff" stroke="none"/>
+  <defs>
+    <linearGradient id="gold" x2="0.16" y2="1">
+      <stop stop-color="#fff0a5"/><stop offset=".34" stop-color="#ffce55"/>
+      <stop offset=".72" stop-color="#ee991f"/><stop offset="1" stop-color="#c26719"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".28" y2="1">
+      <stop stop-color="#527cff"/><stop offset=".52" stop-color="#2245c2"/><stop offset="1" stop-color="#101b61"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".35" cy=".29" r=".74">
+      <stop stop-color="#baffff"/><stop offset=".42" stop-color="#34ebff"/>
+      <stop offset=".78" stop-color="#178dfa"/><stop offset="1" stop-color="#2937ac"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(220 213) rotate(33) scale(1.13)" fill="url(#gold)" stroke="#101c47" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- The upper sail is set back from the optical axis. -->
+    <path d="M-23-23Q-10-60-29-94H-2Q-4-62 29-34Z"/>
+    <path d="M-85-96Q-16-135 68-103C47-81-39-69-85-96Z"/>
+    <path d="M-60-98Q-14-115 48-103Q-11-85-60-98Z" fill="#152469" stroke="none"/>
+    <path d="M-46-98Q-10-108 32-103Q-7-94-46-98Z" fill="#50edff" stroke="none"/>
+    <!-- Engine fairing -->
+    <path d="M-147 12Q-113 6-94-15Q-75-34-36-17L23 4L24 50C-51 64-111 58-147 12Z" fill="url(#blue)"/>
+    <path d="M-116 17Q-101-49-32-26Q-11-17 13 3L-48 12Q-79 9-116 17Z"/>
+    <path d="M-62 8Q-57-14-36-24Q-17-20 15-1L15 25Z" fill="url(#blue)"/>
+    <path d="M-117 32Q-120 12-106 0L6 10L0 28L-94 15Q-109 14-117 32Z"/>
+    <path d="M-95-13Q-80-27-56-26" fill="none" stroke="#fff4b4" stroke-width="4"/>
+    <path d="M-85 28L-13 37L-17 44Z" fill="#628bff" stroke="none"/>
+    <path d="M-48 68Q9 63 36 42L92 91Q15 113-48 68Z"/>
+    <!-- Shell, rim and recessed lens -->
+    <path d="M91-64H50C-38-64-38 94 50 94H91Z"/>
+    <path d="M-8 48Q26 68 64 58L87 92H50Q9 92-8 48Z" fill="#ad591d" stroke="none"/>
+    <path d="M6-18Q20-52 48-55" stroke="#fff5bf" stroke-width="6" fill="none"/>
+    <path d="M65-64C-9-64-9 94 65 94" fill="none"/>
+    <ellipse cx="92" cy="15" rx="60" ry="79"/>
+    <ellipse cx="98" cy="15" rx="53" ry="69" fill="#101c47"/>
+    <ellipse cx="104" cy="15" rx="49" ry="65" fill="url(#blue)" stroke="none"/>
+    <path d="M61 5Q67-40 110-44Q86-30 81 5ZM61 11H80V19H61Z" fill="#8ddfff" stroke="none"/>
+    <path d="M54-26Q63-50 86-57" stroke="#fff9cd" fill="none"/>
+    <path d="M127-31C77-31 77 61 127 61" fill="#111d58"/>
+    <ellipse cx="130" cy="15" rx="33" ry="46"/>
+    <ellipse cx="135" cy="15" rx="24" ry="35" fill="#101c47" stroke="none"/>
+    <ellipse cx="137" cy="15" rx="17.5" ry="27" fill="url(#glass)" stroke="none"/>
+    <ellipse cx="132" cy="5" rx="5" ry="8" fill="#fff" stroke="none"/>
   </g>
 </svg>
