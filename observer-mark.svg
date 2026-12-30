@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
-  <g fill="#101d4c">
-    <path d="M17 2C21-1 35 6 36 12Q36 15 29 13L27 18L20 16L24 10Q18 7 17 2Z"/>
-    <path d="M1 10Q5 11 9 10Q15 7 22 15C30 12 39.5 18 39.5 27C39.5 35 33 40.5 25 39Q14 36 9 27L13 28Q0 21 1 10Z"/>
+  <g transform="translate(19 22) rotate(30)" stroke="#101c47" stroke-width="2.4" stroke-linejoin="round" fill="#ffc440">
+    <path d="M-1-15V-6" stroke-width="3.5"/>
+    <path d="M-10-17C-7-20 5-20 8-17Q9-16 8-15C5-12-7-12-10-15Q-11-16-10-17Z"/>
+    <path d="M-20 0Q-15-8-8-8H3V8H-8Q-15 8-20 0Z" fill="#3057d5"/>
+    <path d="M-20 0Q-15-8-8-8H1V0Z"/>
+    <rect x="-7" y="-11" width="26" height="22" rx="11"/>
+    <circle cx="9" r="10" fill="#1e46c7"/>
+    <circle cx="9" r="6.5" fill="#101c47" stroke="none"/>
+    <circle cx="9" r="4.3" fill="#51e5ff" stroke="none"/>
+    <circle cx="7.5" cy="-1.5" r="1.45" fill="white" stroke="none"/>
   </g>
-  <path fill="#ffc442" d="M20 3Q28 4 33 11Q25 10 20 3ZM6 14Q13 8 20 17L17 20ZM12 30L16 31L19 35Z"/>
-  <path fill="#3155db" d="M4 13L16 22L15 26Q6 21 4 13Z"/>
-  <path fill="#ffbf35" d="M22 35C11 28 21 11 32 18C23 18 17 27 22 35Z"/>
-  <circle cx="30" cy="29" r="8" fill="#3059de"/>
-  <circle cx="31" cy="30" r="7" fill="#101d4c"/>
-  <circle cx="31" cy="30" r="5" fill="#3ddfff"/>
-  <circle cx="30" cy="28" r="1.7" fill="white"/>
 </svg>
