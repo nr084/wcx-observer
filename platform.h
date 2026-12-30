@@ -4,8 +4,8 @@
 #include <windows.h>
 
 #ifdef WCX_WINXP
-#if defined(_WIN64) || _WIN32_WINNT != 0x0501
-#error The XP build requires the Windows 5.1 x86 target
+#if (!defined(_WIN64) && _WIN32_WINNT != 0x0501) || (defined(_WIN64) && _WIN32_WINNT != 0x0502)
+#error The XP build requires Windows 5.1 for x86 or 5.2 for x64
 #endif
 #ifdef __cplusplus
 extern "C" {

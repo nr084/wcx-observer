@@ -1,9 +1,9 @@
-WCX-Observer 2.1
+WCX-Observer 2.2
 ===================
 
-`Русский <https://github.com/nr084/wcx-observer/blob/main/docs/RU.rst>`_  ·  `Website <https://nr084.github.io/wcx-observer/>`_  ·  `Download ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.1.zip>`_  ·  `Acknowledgements <#acknowledgements>`__
+`Русский <https://github.com/nr084/wcx-observer/blob/main/docs/RU.rst>`_  ·  `Website <https://nr084.github.io/wcx-observer/>`_  ·  `Download ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.2.zip>`_  ·  `Acknowledgements <#acknowledgements>`__
 
-`Download ZIP for Windows XP SP3 (x86) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.1_winxp.zip>`_ — Requires SSE2 and 32-bit Total Commander. Tested on modern Windows only.
+`Download ZIP for Windows XP SP3 (x86 and x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.2_winxp.zip>`_ — The archive contains x86 and x64 modules. The x86 module requires SSE2. Tested on modern Windows only.
 
 Read-only plugin · Total Commander
 
@@ -40,7 +40,7 @@ Windows Installer opens the database read-only. Streams contains binary streams.
 
 **Microsoft CAB**
 
-Standalone MSCF cabinets and CAB data inside PE files. Supports uncompressed blocks, MSZIP and LZX. For embedded cabinets up to 128 MiB, look in Cabinet-1 or a .files folder. Extract larger cabinets first. The EXE reader attempts up to 16 nested CABs with a combined 512 MiB budget.
+Standalone MSCF cabinets and CAB data inside PE files. Reconstructs directory paths and supports stored blocks, MSZIP, LZX, reserve fields, UTF-8 names and cabinet continuation metadata. The EXE reader attempts up to 16 nested CABs with a combined 512 MiB budget.
 
 **InstallShield**
 
@@ -52,7 +52,7 @@ Reads the ADVINSTSFX directory in EXE files with 32-bit offsets. For a CAB over 
 
 **NSIS**
 
-Detects the Nullsoft header after the PE sections and delegates the archive to the built-in 7-Zip 26.07 NSIS reader. The installer script never runs.
+Detects the Nullsoft header after the PE sections and delegates the archive to the built-in 7-Zip 26.06 NSIS reader. The installer script never runs.
 
 **install4j**
 
@@ -248,6 +248,18 @@ Microsoft C/C++ MSF 7.00 only. The Streams folder preserves stream numbers. Page
 
 The embedded 7-Zip Lzh handler lists and extracts entries from .lzh and .lha archives. Large-file probing checks for the -lh method prefix at offset 2.
 
+**HA**
+
+Read-only HA archives use the embedded WCX-HA decoder. Stored data and methods 1 and 2 are decoded after validating bounded member ranges and CRC32.
+
+**XZ**
+
+XZ streams are decoded with the 7-Zip C decoder, including concatenated streams and CRC checks. A plain XZ stream is shown as one extracted file.
+
+**TAR.XZ**
+
+An XZ stream containing TAR is indexed read-only. USTAR, GNU TAR and PAX path and size records are handled. Links and special device records are skipped.
+
 Reader limits
 ----------------
 
@@ -290,7 +302,7 @@ Libraries in the plugin
 
 Ladislav Zezula and contributors made it possible to list and extract Blizzard MPQ archives. We use the copy distributed with Observer.
 
-`7-Zip 26.07 & LZMA SDK <https://github.com/ip7z/7zip/releases/tag/26.07>`_
+`7-Zip 26.06 & LZMA SDK <https://github.com/ip7z/7zip/releases/tag/26.06>`_
 
 Igor Pavlov and the 7-Zip contributors wrote the LZMA and LZMA2 decoders and the handlers we use for NSIS, UDF, LZH, virtual disks and filesystems. The LZFSE decoder in 7-Zip draws on work by Apple.
 
@@ -339,6 +351,10 @@ Development and testing
 `LLVM-MinGW <https://github.com/mstorsjo/llvm-mingw>`_
 
 Martin Storsjö and the LLVM-MinGW, LLVM, Clang and MinGW-w64 communities provide the tools behind both Windows editions of the plugin.
+
+`WCX-HA <https://github.com/nr084/WCX-HA>`_
+
+The WCX-HA sources provide the read-only HA decoder embedded in this release.
 
 `LLVM-MinGW XP <https://github.com/mon/llvm-mingw-xp>`_
 

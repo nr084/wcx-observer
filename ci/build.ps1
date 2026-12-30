@@ -2,18 +2,13 @@
 param(
     [string]$Samples,
     [switch]$Imapi,
+    [string]$AdvancedSample,
     [switch]$WinXP,
-    [string]$AdvancedSample
+    [switch]$StandardOnly,
+    [switch]$VerifyOnly,
+    [string]$OutputDirectory='dist'
 )
 $ErrorActionPreference='Stop'
 
 $root=Split-Path -Parent $PSScriptRoot
-
-try {
-    & (Join-Path $root 'build.ps1') @PSBoundParameters
-    if ($LASTEXITCODE) { exit $LASTEXITCODE }
-    exit 0
-} catch {
-    Write-Error $_
-    exit 1
-}
+& (Join-Path $root 'build.ps1') @PSBoundParameters

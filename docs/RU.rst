@@ -1,9 +1,9 @@
-WCX-Observer 2.1
+WCX-Observer 2.2
 ===================
 
-`English <https://github.com/nr084/wcx-observer>`_  ·  `Сайт <https://nr084.github.io/wcx-observer/ru/>`_  ·  `Скачать ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.1.zip>`_  ·  `Благодарности <#благодарности>`__
+`English <https://github.com/nr084/wcx-observer>`_  ·  `Сайт <https://nr084.github.io/wcx-observer/ru/>`_  ·  `Скачать ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.2.zip>`_  ·  `Благодарности <#благодарности>`__
 
-`Скачать ZIP для Windows XP SP3 (x86) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.1_winxp.zip>`_ — Нужны SSE2 и 32-битный Total Commander. Проверено только на современной Windows.
+`Скачать ZIP для Windows XP SP3 (x86 и x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.2_winxp.zip>`_ — Архив содержит модули x86 и x64. Для x86 нужен SSE2. Проверено только на современной Windows.
 
 Плагин только для чтения · Total Commander
 
@@ -40,7 +40,7 @@ Windows Installer открывает базу для чтения. В Streams н
 
 **Microsoft CAB**
 
-Отдельные кабинеты MSCF и CAB внутри PE. Поддерживаются блоки без сжатия, MSZIP и LZX. Содержимое встроенных CAB до 128 МиБ ищите в Cabinet-1 или папке с суффиксом .files. Более крупные кабинеты сначала извлеките. В EXE проверяется до 16 вложенных CAB общим объёмом до 512 МиБ.
+Отдельные кабинеты MSCF и CAB внутри PE. Восстанавливаются пути каталогов, поддерживаются блоки без сжатия, MSZIP, LZX, reserve-поля, UTF-8 имена и метаданные продолжения кабинетов. В EXE проверяется до 16 вложенных CAB общим объёмом до 512 МиБ.
 
 **InstallShield**
 
@@ -52,7 +52,7 @@ Windows Installer открывает базу для чтения. В Streams н
 
 **NSIS**
 
-Ищет заголовок Nullsoft после секций PE и передаёт архив встроенному обработчику NSIS из 7-Zip 26.07. Сценарий установки не выполняется.
+Ищет заголовок Nullsoft после секций PE и передаёт архив встроенному обработчику NSIS из 7-Zip 26.06. Сценарий установки не выполняется.
 
 **install4j**
 
@@ -248,6 +248,18 @@ SGA 2.0, 4.0, 5.0, 6.0 и 7.0. Поддерживаются несжатые д�
 
 Встроенный обработчик Lzh из 7-Zip перечисляет и извлекает записи .lzh и .lha. При предварительной проверке крупных файлов ищется префикс метода -lh по смещению 2.
 
+**HA**
+
+Архивы HA открываются только для чтения через встроенный декодер WCX-HA. Данные без сжатия и методы 1 и 2 распаковываются после проверки границ записей и CRC32.
+
+**XZ**
+
+Потоки XZ распаковываются декодером 7-Zip C, включая последовательные потоки и проверки CRC. Обычный поток XZ показывается как один файл.
+
+**TAR.XZ**
+
+Поток XZ с TAR индексируется только для чтения. Обрабатываются записи путей и размеров USTAR, GNU TAR и PAX. Ссылки и специальные устройства пропускаются.
+
 Ограничения чтения
 ---------------------
 
@@ -290,7 +302,7 @@ Microsoft предоставила интерфейсы Windows Installer и Cab
 
 Ladislav Zezula и участники StormLib создали библиотеку для просмотра и извлечения архивов Blizzard MPQ. Мы используем её версию из проекта Observer.
 
-`7-Zip 26.07 & LZMA SDK <https://github.com/ip7z/7zip/releases/tag/26.07>`_
+`7-Zip 26.06 & LZMA SDK <https://github.com/ip7z/7zip/releases/tag/26.06>`_
 
 Igor Pavlov и участники 7-Zip разработали декодеры LZMA и LZMA2, а также обработчики NSIS, UDF, LZH, виртуальных дисков и файловых систем. В декодере LZFSE из состава 7-Zip использованы разработки Apple.
 
@@ -339,6 +351,10 @@ PDF Association описала механизм ссылок на вложенн
 `LLVM-MinGW <https://github.com/mstorsjo/llvm-mingw>`_
 
 Martin Storsjö и сообщества LLVM-MinGW, LLVM, Clang и MinGW-w64 создали инструменты, которыми подготовлены обе версии плагина для Windows.
+
+`WCX-HA <https://github.com/nr084/WCX-HA>`_
+
+Исходники WCX-HA предоставляют встроенный декодер архивов HA только для чтения.
 
 `LLVM-MinGW XP <https://github.com/mon/llvm-mingw-xp>`_
 

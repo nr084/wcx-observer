@@ -1,32 +1,48 @@
-param([string]$Samples,[switch]$Imapi,[string]$AdvancedSample,[switch]$WinXP,[switch]$VerifyOnly)
+[CmdletBinding()]
+param(
+    [string]$Samples,
+    [switch]$Imapi,
+    [string]$AdvancedSample,
+    [switch]$WinXP,
+    [switch]$StandardOnly,
+    [switch]$VerifyOnly,
+    [string]$OutputDirectory='dist'
+)
 $ErrorActionPreference='Stop'
-Set-Location $PSScriptRoot
+if ($WinXP -and $StandardOnly) { throw 'Choose either -WinXP or -StandardOnly.' }
+
+$inf=Get-Content -LiteralPath "$PSScriptRoot\pluginst.inf" -Raw
+if ($inf -notmatch '(?m)^description=WCX-Observer (\d+\.\d+(?:\.\d+)?) ') {
+    throw 'Missing release version in pluginst.inf'
+}
+$standardName="wcx_Observer_$($Matches[1]).zip"
 $tools=New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot '.tools') -Force
-$standardName='wcx_Observer_2.1.zip'
-$releaseName=$standardName
 $cache=New-Item -ItemType Directory -Path (Join-Path $tools.FullName 'cache') -Force
 $toolchains=New-Item -ItemType Directory -Path (Join-Path $tools.FullName 'toolchains') -Force
 . (Join-Path $PSScriptRoot 'ci\prepare-toolchain.ps1')
-$targets=@('i686','x86_64')
-$targetFlags=@()
-$targetLink=@()
-if ($WinXP) {
-    $bin=Get-XpToolchain -ToolchainsRoot $toolchains.FullName
-    $targets=@('i686')
-    $releaseName=$releaseName.Replace('.zip','_winxp.zip')
-    $targetFlags=@('-DWCX_WINXP','-D_WIN32_WINNT=0x0501','-DWINVER=0x0501','-DPSAPI_VERSION=1')
-    $targetLink=@('-Wl,--major-os-version=5,--minor-os-version=1,--major-subsystem-version=5,--minor-subsystem-version=1')
-} else {
-    $bin=Get-LlvmMingwToolchain -ToolchainsRoot $toolchains.FullName -Verbose
-}
-$work=(New-Item -ItemType Directory -Path (Join-Path $tools.FullName ('.build-'+[guid]::NewGuid()))).FullName
-$before=$env:TEMP
-$previousTmp=$env:TMP
+
 function Invoke-Checked([string]$program,[string[]]$arguments) {
     & $program @arguments
     if ($LASTEXITCODE) { throw "$program failed ($LASTEXITCODE)" }
 }
-try {
+
+function Invoke-ObserverBuild([string]$edition) {
+    $WinXP=$edition -eq 'winxp'
+    $releaseName=if ($WinXP) { $standardName.Replace('.zip','_winxp.zip') } else { $standardName }
+    Write-Host "Building $releaseName"
+    $work=(New-Item -ItemType Directory -Path (Join-Path $scratch $edition)).FullName
+    $targets=@('i686','x86_64')
+    $targetFlags=@()
+    $targetLink=@()
+    if ($WinXP) {
+        $bin=Get-XpToolchain -ToolchainsRoot $toolchains.FullName
+        $targets=@('i686','x86_64')
+        $targetFlags=@('-DWCX_WINXP','-D_WIN32_WINNT=0x0501','-DWINVER=0x0501','-DPSAPI_VERSION=1')
+        $targetLink=@('-Wl,--major-os-version=5,--minor-os-version=1,--major-subsystem-version=5,--minor-subsystem-version=1')
+    } else {
+        $bin=Get-LlvmMingwToolchain -ToolchainsRoot $toolchains.FullName -Verbose
+    }
+    $baseTargetFlags=$targetFlags
     $env:TMP=$env:TEMP=$work
     Invoke-Checked "$bin\clang.exe" @('--version')
     function Get-CachedArchive([string]$name,[string]$url,[string]$sha256) {
@@ -62,9 +78,10 @@ try {
     Invoke-Checked tar.exe @('-xf',"$work\observer.zip",'-C',$work,"Observer-$rev/src/depends/StormLib")
     $obs="$work\Observer-$rev"
     # Compile a static, read-only subset of the 7-Zip SDK.
-    $sevenSource=Get-CachedArchive '7z2607-src.7z' 'https://github.com/ip7z/7zip/releases/download/26.07/7z2607-src.7z' '15FFD4DDBB2E161C2E42C620BEDD5683767612694E8FF2599C464CBBFDEAD5C0'
-    $sdk=(New-Item -ItemType Directory "$work\7zip-26.07").FullName
-    Invoke-Checked tar.exe @('-xf',$sevenSource,'-C',$sdk,'C','CPP','DOC')
+    $sevenSource=Get-CachedArchive '7zip-26.06.zip' 'https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.7z' '7FEECB6526261D2929263B5C0D1CCFC6306D322ED2DDA02809FC97D27236A343'
+    $sdk=(New-Item -ItemType Directory "$work\7zip-26.06").FullName
+    Invoke-Checked tar.exe @('-xf',$sevenSource,'-C',$work,'7zip-26.06/C','7zip-26.06/CPP','7zip-26.06/DOC')
+    $sdk=Join-Path $work '7zip-26.06'
     $lz="$sdk\C"
     $sources='uncompr','adler32','crc32','inflate','inffast','inftrees','zutil' | ForEach-Object { "$z\$_.c" }
     $sources+=@("$udf\src\ecma167.c","$udf\src\default_blockinput.c")
@@ -78,6 +95,14 @@ try {
     $stage=New-Item -ItemType Directory "$work\stage"
     foreach ($arch in $targets) {
         $prefix="$bin\$arch-w64-mingw32"
+        $targetFlags=$baseTargetFlags
+        if ($WinXP -and $arch -eq 'x86_64') {
+            $targetFlags=@('-DWCX_WINXP','-D_WIN32_WINNT=0x0502','-DWINVER=0x0502','-DPSAPI_VERSION=1')
+        }
+        $linkFlags=$targetLink
+        if ($WinXP -and $arch -eq 'x86_64') {
+            $linkFlags=@('-Wl,--major-os-version=5,--minor-os-version=2,--major-subsystem-version=5,--minor-subsystem-version=2')
+        }
         $file='WCX-Observer.wcx'
         if ($arch -eq 'x86_64') { $file+='64' }
         Invoke-Checked "$prefix-windres.exe" @('-I',$work,'version.rc',"$work\version.o")
@@ -94,13 +119,20 @@ try {
         } finally { Pop-Location }
         $inc=@('-DUNICODE','-D_UNICODE','-isystem',"$storm\src",'-I',$z,'-I',"$udf\src",'-I',"$z\contrib\blast",'-I',$bz,'-I',$lz)
         Invoke-Checked "$prefix-clang++.exe" ($targetFlags+@('-std=c++17','-O2','-w','-DUNICODE','-D_UNICODE','-I',"$PSScriptRoot",'-I',$z,'-I',"$z\contrib\blast",'-c',"$PSScriptRoot\ishield.cpp",'-o',"$work\ishield-$arch.o"))
-        $objects=@("$work\version.o","$work\sdk-$arch.o","$work\ishield-$arch.o")+(Get-ChildItem "$seven\*.o").FullName
+        $haObjects=New-Item -ItemType Directory "$work\ha-$arch"
+        foreach ($haSource in 'Acoder.cpp','Asc.cpp','Codec.cpp','Hsc.cpp','Swdict.cpp') {
+            $haObject=Join-Path $haObjects.FullName ($haSource.Replace('.cpp','.o'))
+            Invoke-Checked "$prefix-clang++.exe" ($targetFlags+@('-std=c++17','-O2','-w','-I',"$PSScriptRoot\src\ha",'-c',"$PSScriptRoot\src\ha\$haSource",'-o',$haObject))
+        }
+        $haAdapter="$work\ha-adapter-$arch.o"
+        Invoke-Checked "$prefix-clang++.exe" ($targetFlags+@('-std=c++17','-O2','-w','-I',"$PSScriptRoot\src\ha",'-c',"$PSScriptRoot\ha.cpp",'-o',$haAdapter))
+        $objects=@("$work\version.o","$work\sdk-$arch.o","$work\ishield-$arch.o",$haAdapter)+(Get-ChildItem "$haObjects\*.o").FullName+(Get-ChildItem "$seven\*.o").FullName
         if ($WinXP) { $objects+='winxp.c' }
         $libs=@("$work\storm-$arch.a","$work\codecs-$arch.a",'-lwininet','-lcabinet','-lmsi','-loleaut32','-lole32','-luuid','-lc++','-static')
-        Invoke-Checked "$prefix-clang.exe" ($flags+$targetLink+$inc+@('-DHAVE_FCNTL_H=1','-shared','-s','-Wl,--kill-at','wcx.c','-o',"$stage\$file")+$objects+$libs)
+        Invoke-Checked "$prefix-clang.exe" ($flags+$linkFlags+$inc+@('-DHAVE_FCNTL_H=1','-shared','-s','-Wl,--kill-at','wcx.c','-o',"$stage\$file")+$objects+$libs)
 
         if ($WinXP) {
-            & "$PSScriptRoot\ci\check-xp.ps1" -Reader "$bin\llvm-readobj.exe" -Plugin "$stage\$file"
+            & "$PSScriptRoot\ci\check-xp.ps1" -Reader "$bin\llvm-readobj.exe" -Plugin "$stage\$file" -Architecture $arch
         }
         Invoke-Checked "$prefix-clang.exe" ($flags+$targetLink+@('-municode','test.c','-lpsapi','-o',"$work\test.exe"))
         $out=New-Item -ItemType Directory "$work\$arch"
@@ -125,7 +157,7 @@ try {
             Invoke-Checked "$PSHOME\pwsh.exe" @('-NoProfile','-File',"$PSScriptRoot\tests\imapi.ps1","$work\test.exe","$stage\$file",$out.FullName)
         }
         if ($Samples) {
-            foreach ($type in 'deb','rpm','cpio','cpio.gz','snap','AppImage','flatpak','apk','iso','udf','cso','bin','img','dmg','ext4','pst','pdf','msix','isz','nrg','eml','tbb','mbox','exe','gea','cab','msi','mpq','vp','vpk','pak','wad','sga','big','xzp','bsp','gcf','pdb','vhd','vhdx','vmdk','vdi','qcow2','apfs','hfs','fat','ntfs') {
+            foreach ($type in 'deb','rpm','cpio','cpio.gz','snap','AppImage','flatpak','apk','iso','udf','cso','bin','img','dmg','ext4','pst','pdf','msix','isz','nrg','eml','tbb','mbox','exe','gea','cab','msi','mpq','vp','vpk','pak','wad','sga','big','xzp','bsp','gcf','pdb','vhd','vhdx','vmdk','vdi','qcow2','apfs','hfs','fat','ntfs','ha','xz','tar.xz') {
                 if (!(Test-Path "$Samples\sample.$type")) { continue }
                 $dest=New-Item -ItemType Directory "$out\$type"
                 Invoke-Checked "$work\test.exe" @("$stage\$file","$Samples\sample.$type",$dest.FullName)
@@ -140,6 +172,7 @@ try {
     Copy-Item "$bz\LICENSE" "$stage\bzip2-LICENSE.txt"
     Copy-Item "$udf\COPYING" "$stage\libudfread-LICENSE.txt"
     Copy-Item "$z\LICENSE" "$stage\zlib-LICENSE.txt"
+    Copy-Item "$PSScriptRoot\src\ha\LICENSE" "$stage\WCX-HA-LICENSE.txt"
     $manual = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'README.txt'))
     if ($manual.Contains('\n') -or $manual.Contains('\r') -or !$manual.Contains([string][char]13+[char]10) -or $manual -match '(?<!\r)\n|\r(?!\n)') {
         throw 'README.txt must use real Windows CRLF line breaks'
@@ -160,16 +193,53 @@ try {
         }
         [IO.File]::WriteAllText("$stage\README.txt",$manual,[Text.UTF8Encoding]::new($true))
     }
-    if ($VerifyOnly) { return }
-    New-Item -ItemType Directory dist -Force | Out-Null
-    $releasePath=Join-Path $PSScriptRoot (Join-Path 'dist' $releaseName)
-    Remove-Item -LiteralPath (Join-Path $PSScriptRoot 'dist\WCX-Observer.zip') -Force -ErrorAction SilentlyContinue
-    Compress-Archive "$stage\*" $releasePath -Force
 
+    $releasePath=Join-Path $scratch $releaseName
+    Compress-Archive -Path "$stage\*" -DestinationPath $releasePath
+    $expected=@('WCX-Observer.wcx','pluginst.inf','README.txt','COPYING','license.txt',
+                'StormLib-LICENSE.txt','7zip-LICENSE.txt','7zip-copying.txt','bzip2-LICENSE.txt',
+                'libudfread-LICENSE.txt','zlib-LICENSE.txt','WCX-HA-LICENSE.txt')
+    $expected+='WCX-Observer.wcx64'
+    $zip=[IO.Compression.ZipFile]::OpenRead($releasePath)
+    try {
+        if (Compare-Object $expected $zip.Entries.FullName -CaseSensitive) {
+            throw "Unexpected files in $releaseName"
+        }
+        foreach ($entry in $zip.Entries) {
+            $stream=$entry.Open()
+            try { $hash=(Get-FileHash -InputStream $stream -Algorithm SHA256).Hash }
+            finally { $stream.Dispose() }
+            if ($hash -ne (Get-FileHash -LiteralPath (Join-Path $stage $entry.Name) -Algorithm SHA256).Hash) {
+                throw "ZIP verification failed for $($entry.Name) in $releaseName"
+            }
+        }
+    } finally { $zip.Dispose() }
+}
+
+$before=$env:TEMP
+$previousTmp=$env:TMP
+$scratch=(New-Item -ItemType Directory -Path (Join-Path $tools.FullName ('.build-'+[guid]::NewGuid()))).FullName
+Push-Location $PSScriptRoot
+try {
+    if (!$WinXP) { Invoke-ObserverBuild 'standard' }
+    if (!$StandardOnly) { Invoke-ObserverBuild 'winxp' }
+    if ($VerifyOnly) { return }
+
+    # Keep the existing packages until every requested build has passed.
+    $outputDir=New-Item -ItemType Directory -Path $OutputDirectory -Force
+    foreach ($zip in Get-ChildItem -LiteralPath $scratch -File -Filter '*.zip') {
+        $path=Join-Path $outputDir.FullName $zip.Name
+        Copy-Item -LiteralPath $zip.FullName -Destination $path -Force
+        Write-Host "$($zip.Name) SHA-256 $((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash)"
+    }
+    if ($outputDir.FullName -eq (Join-Path $PSScriptRoot 'dist')) {
+        Remove-Item -LiteralPath "$PSScriptRoot\dist\WCX-Observer.zip" -Force -ErrorAction SilentlyContinue
+    }
 } finally {
     $env:TEMP=$before
     $env:TMP=$previousTmp
-    if ((Split-Path $work) -eq $tools.FullName -and (Split-Path $work -Leaf) -like '.build-*') {
-        Remove-Item -LiteralPath $work -Recurse -Force
+    Pop-Location
+    if ((Split-Path $scratch) -eq $tools.FullName -and (Split-Path $scratch -Leaf) -like '.build-*') {
+        Remove-Item -LiteralPath $scratch -Recurse -Force
     }
 }

@@ -1,4 +1,4 @@
-import {renderCredits} from './credits.mjs'
+﻿import {renderCredits} from './credits.mjs'
 import {readFileSync, writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
@@ -10,7 +10,7 @@ for(const line of readFileSync('docs/formats.txt','utf8').trim().split(/\r?\n/))
   else groups.at(-1).items.push({id,text:[en,ru]})
 }
 const repo='https://github.com/nr084/wcx-observer', home='https://nr084.github.io/wcx-observer/'
-const version='2.1', zip=repo+'/releases/latest/download/wcx_Observer_'+version+'.zip'
+const version='2.2', zip=repo+'/releases/latest/download/wcx_Observer_'+version+'.zip'
 const xpZip=zip.replace('.zip','_winxp.zip')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const credit='© '+new Date().getFullYear()+' nr084'
@@ -18,8 +18,8 @@ for(const lang of [0,1]){
   const t=(a,b)=>lang?b:a
   const root=t('./','../'), locale=t('en','ru')
   const download=t('Download ZIP','Скачать ZIP')
-  const xpTitle=t('Download ZIP for Windows XP SP3 (x86)','Скачать ZIP для Windows XP SP3 (x86)')
-  const xpNote=t('Requires SSE2 and 32-bit Total Commander. Tested on modern Windows only.','Нужны SSE2 и 32-битный Total Commander. Проверено только на современной Windows.')
+  const xpTitle=t('Download ZIP for Windows XP SP3 (x86 and x64)','Скачать ZIP для Windows XP SP3 (x86 и x64)')
+  const xpNote=t('The archive contains x86 and x64 modules. The x86 module requires SSE2. Tested on modern Windows only.','Архив содержит модули x86 и x64. Для x86 нужен SSE2. Проверено только на современной Windows.')
   const lead=t('Browse installers, disk images and archives in Total Commander. Extract individual files without running setup or mounting a drive.','Открывайте установщики, образы дисков и архивы в Total Commander. Извлекайте отдельные файлы без запуска установки и монтирования диска.')
   const title=t('Format reference','Справочник форматов')
   const install=t('Open the ZIP in Total Commander and confirm installation. Keep the suggested extension Observer. Existing archive associations stay in place.','Откройте ZIP в Total Commander и подтвердите установку. Сохраните предложенное расширение Observer. Привязки других архиваторов останутся на месте.')
@@ -64,7 +64,7 @@ for(const lang of [0,1]){
 <h1>WCX-Observer</h1>
 <p>${lead}</p>
 <div class="actions"><a class="button" href="${zip}"><span>↓</span> ${download}</a><a href="#formats">${title} ↓</a></div>
-<div class="spec">v${version} &nbsp; · &nbsp; Windows x86 / x64 &nbsp; · &nbsp; ${t('1.5 MiB','1,5 МиБ')}</div>
+<div class="spec">v${version} &nbsp; · &nbsp; Windows x86 / x64 &nbsp; · &nbsp; ${t('1.6 MiB','1,6 МиБ')}</div>
 <div class="xp"><a href="${xpZip}">${xpTitle} ↓</a><span>${xpNote}</span></div></div>
 <img src="${root}observer.svg?v=5" width="450" height="420" alt="">
 </section>

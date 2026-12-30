@@ -8,6 +8,7 @@
 #include <wchar.h>
 #include "debug.h"
 #include "ishield_api.h"
+#include "ha_api.h"
 
 enum { END=10, MEMORY=11, BAD=12, UNKNOWN=14, OPEN_ERR=15, CREATE_ERR=16,
        READ_ERR=18, WRITE_ERR=19, SMALL=20, CANCEL=21, UNSUPPORTED=24 };
@@ -190,6 +191,8 @@ static int rpm_header(Archive *a,int signature) {
 #include "msi.h"
 #include "inst_extra.h"
 #include "installers.h"
+#include "ha.h"
+#include "tarxz.h"
 
 static int rpm_open(Archive *a) {
     byte h[8];
@@ -221,6 +224,8 @@ static int rpm_open(Archive *a) {
 static int identify(Archive *a) {
     byte h[8];
     if (!read_at(a,0,h,8)) return UNKNOWN;
+    if (!memcmp(h,"HA",2)) return ha_open(a);
+    if (!memcmp(h,(const byte[]){0xfd,'7','z','X','Z',0},6)) return xz_open(a);
     if (!memcmp(h,"ISc(",4) || !memcmp(h,"\x13\x5d\x65\x8c",4))
         return observer_ishield_open(a,a->probe,0,a->length);
     if (!memcmp(h,"Microsof",8)) return pdb_open(a);

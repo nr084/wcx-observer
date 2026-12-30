@@ -170,6 +170,13 @@ static int transfer(Archive *a,HANDLE out) {
     if (f && f->stream_name) return msi_copy(a,f,out);
     if (f && f->mpq_name) return mpq_copy(a,f,out);
     if (f && f->deferred) return rpm_transfer(a,f,out);
+    if (f && f->ha_method) {
+        if (f->pieces!=1) return BAD;
+        Extent x=a->disc->ext[f->first];
+        return observer_ha_decode(a->file,x.pos,(unsigned)f->stored,(unsigned)f->size,
+                                  f->ha_method,f->crc,out,
+                                  (ObserverHaProgress)a->progress,NULL);
+    }
     if (f && f->codec) return unpack_stream(a,out,f);
     unsigned crc=0;
     if (!a->disc && !a->generated && _fseeki64(a->file,a->offset,SEEK_SET)) return READ_ERR;
@@ -178,6 +185,7 @@ static int transfer(Archive *a,HANDLE out) {
         if (a->disc) {
             if (!(f->volume?valve_read(a,f,pos,buf,n):disc_data(a,pos,buf,n))) return READ_ERR;
         } else if (a->generated) memcpy(buf,a->info+pos,n);
+        else if (a->image) memcpy(buf,a->image+a->offset+pos,n);
         else if (fread(buf,1,n,a->file)!=n) return READ_ERR;
         if (f && f->ai_header && pos<512)
             for (DWORD i=0;i<n && pos+i<512;i++) buf[i]^=255;

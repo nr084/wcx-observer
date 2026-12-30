@@ -15,7 +15,7 @@ typedef struct {
     u64 size,stamp;
     unsigned first,pieces,dir,depth,zshift;
     byte *data;
-    unsigned codec,crc,verify,deferred,ai_header;
+    unsigned codec,crc,verify,deferred,ai_header,ha_method;
     u64 stored;
 } DiscFile;
 typedef struct Dmg Dmg;

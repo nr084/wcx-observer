@@ -1,5 +1,5 @@
 [plugininstall]
-description=WCX-Observer 2.1 (Observer) - Linux packages, disk images, installers, virtual disks, mail and documents
+description=WCX-Observer 2.2 (Observer) - Linux packages, disk images, installers, virtual disks, mail and documents
 type=wcx
 file=WCX-Observer.wcx
 defaultdir=WCX-Observer

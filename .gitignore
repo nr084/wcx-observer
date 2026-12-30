@@ -1,11 +1,6 @@
-*.[mM][dD]
-.tools/
-dist/
-src/
-*.log
-*.tmp
-*.exe
-*.wcx
-*.wcx64
-__pycache__/
-.env*
+# Persistent local toolchains and dependency caches
+.tools/toolchains/
+.tools/cache/
+
+# Per-run compiler and test scratch space
+.tools/.build-*/
