@@ -23,6 +23,6 @@ search.addEventListener('input',filter)
 window.addEventListener('pageshow',filter)
 window.addEventListener('scroll',highlight,{passive:true})
 document.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>{
-  const current=groups.find(g=>g.getBoundingClientRect().bottom>102 && g.getBoundingClientRect().top<innerHeight/2)
+  const current=[...groups,document.querySelector("#credits")].find(g=>g.getBoundingClientRect().bottom>102 && g.getBoundingClientRect().top<innerHeight/2)
   link.hash=current?.id || (document.querySelector('#formats').getBoundingClientRect().top<innerHeight/2?'formats':'top')
 }))

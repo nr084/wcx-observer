@@ -1,7 +1,7 @@
 WCX-Observer 2.0
 ===================
 
-`English <https://github.com/nr084/wcx-observer>`_  ·  `Сайт <https://nr084.github.io/wcx-observer/ru/>`_  ·  `Скачать ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.0.zip>`_
+`English <https://github.com/nr084/wcx-observer>`_  ·  `Сайт <https://nr084.github.io/wcx-observer/ru/>`_  ·  `Скачать ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.0.zip>`_  ·  `Благодарности <#благодарности>`__
 
 Плагин только для чтения · Total Commander
 
@@ -260,5 +260,86 @@ SGA 2.0, 4.0, 5.0, 6.0 и 7.0. Поддерживаются несжатые д�
 **F5**
 
 При извлечении создаётся временный файл рядом с целевым. После успешной записи он заменяет целевой файл. При отмене или ошибке временный файл удаляется. Команда проверки читает выбранные данные без подтверждения подлинности издателя и полной проверки вложенных архивов и контрольных сумм диска.
+
+Благодарности
+----------------
+
+Спасибо всем, кто писал и сопровождал код, описывал форматы и публиковал тестовые файлы. Ваши работы помогли нам создать WCX-Observer.
+
+Исходный плагин и платформа
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`DEB for Total Commander <https://github.com/nr084/wcx-observer/blob/main/NOTICE.txt>`_
+
+Alexandre Maximov (2002) и Konstantin Vlasov (2012) создали исходный плагин DEB. Его обработчик по-прежнему входит в WCX-Observer.
+
+`Total Commander <https://www.ghisler.com/>`_
+
+Christian Ghisler и Ghisler Software создали Total Commander и интерфейс WCX. При реализации просмотра, поиска и извлечения файлов мы опирались на справочник WCX 2.21 SE.
+
+`Windows <https://learn.microsoft.com/windows/>`_
+
+Microsoft предоставила интерфейсы Windows Installer и Cabinet, спецификации MSIX и PST, а также IMAPI для проверки оптических образов.
+
+Библиотеки в составе плагина
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`StormLib <https://github.com/ladislav-zezula/StormLib>`_
+
+Ladislav Zezula и участники StormLib создали библиотеку для просмотра и извлечения архивов Blizzard MPQ. Мы используем её версию из проекта Observer.
+
+`7-Zip & LZMA SDK <https://www.7-zip.org/>`_
+
+Igor Pavlov и участники 7-Zip разработали декодеры LZMA и LZMA2, а также обработчики NSIS, UDF, LZH, виртуальных дисков и файловых систем. В декодере LZFSE из состава 7-Zip использованы разработки Apple.
+
+`zlib & blast <https://github.com/madler/zlib>`_
+
+Jean-loup Gailly и Mark Adler создали zlib для работы с потоками Deflate, gzip и zlib. Mark Adler также написал blast, с помощью которого мы распаковываем данные PKWARE DCL в установщиках.
+
+`bzip2 <https://sourceware.org/bzip2/>`_
+
+Julian R. Seward и участники bzip2 разработали libbzip2. С её помощью плагин распаковывает сжатые блоки образов ISZ и DMG.
+
+`libudfread <https://code.videolan.org/videolan/libudfread>`_
+
+Petri Hintukainen, авторы VLC и команда VideoLAN создали библиотеку, которая помогает прочитать дерево каталогов UDF, если основной обработчик не смог открыть диск.
+
+Изучение форматов и документация
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`Observer for FAR <https://github.com/lazyhamster/Observer>`_
+
+Ariman и участники Observer опубликовали исходники модулей, по которым мы сверяли структуру установщиков, игровых архивов и перечень поддерживаемых контейнеров.
+
+`TotalObserver <https://totalcmd.net/plugins/totalobserver>`_
+
+Egor Vlaznev адаптировал модули Observer для Total Commander. Мы изучили интерфейс плагина и конфигурацию модулей версии 1.2.0.
+
+**HLLib & Egosoft**
+
+Библиотека HLLib, которую разработал Ryan Gregg, помогла разобраться в структуре архивов Valve. Egosoft описала связь каталогов CAT с файлами DAT.
+
+**Linux, OSDev & Apple**
+
+Разработчики ядра Linux описали ext4 и структуры ISO и High Sierra. Сообщество OSDev объяснило устройство загрузочных каталогов El Torito. Apple опубликовала спецификацию томов HFS Plus.
+
+**RPM, libarchive & Linux packages**
+
+Команды RPM и libarchive описали теги RPM и формат CPIO. Мы обращались к работам авторов AppImage, Flatpak, OSTree, Alpine apk-tools и Snap, а также к материалам Arch Linux, Void Linux и Gentoo.
+
+`PDF Association & Mozilla PDF.js <https://pdfa.org/files-inside-pdf/>`_
+
+PDF Association описала механизм ссылок на вложенные файлы в PDF. На примерах из коллекции Mozilla PDF.js мы проверяли вложения и аннотации.
+
+Разработка и тестирование
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`LLVM-MinGW <https://github.com/mstorsjo/llvm-mingw>`_
+
+Martin Storsjö и сообщества LLVM-MinGW, LLVM, Clang и MinGW-w64 создали инструменты, которыми подготовлены обе версии плагина для Windows.
+
+`pycdlib <https://github.com/clalancette/pycdlib>`_
+
+Chris Lalancette и участники pycdlib создали библиотеку, с помощью которой мы подготовили тестовый образ UDF 2.60.
 
 © 2026 nr084 · `GPL-2.0-or-later <https://github.com/nr084/wcx-observer/blob/main/NOTICE.txt>`_

@@ -1,7 +1,7 @@
 WCX-Observer 2.0
 ===================
 
-`Русский <https://github.com/nr084/wcx-observer/blob/main/docs/RU.rst>`_  ·  `Website <https://nr084.github.io/wcx-observer/>`_  ·  `Download ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.0.zip>`_
+`Русский <https://github.com/nr084/wcx-observer/blob/main/docs/RU.rst>`_  ·  `Website <https://nr084.github.io/wcx-observer/>`_  ·  `Download ZIP (Windows x86 / x64) <https://github.com/nr084/wcx-observer/releases/latest/download/wcx_Observer_2.0.zip>`_  ·  `Acknowledgements <#acknowledgements>`__
 
 Read-only plugin · Total Commander
 
@@ -260,5 +260,86 @@ Image trees allow up to 96 levels, 500,000 entries, 1,000,000 extents and 1,023 
 **F5**
 
 Extraction writes a temporary file beside the destination, then replaces the target after success. Cancellation or failure removes the temporary file. The Test command reads selected data without authenticating publishers or checking every nested archive and disk checksum.
+
+Acknowledgements
+-------------------
+
+Thank you to the authors, maintainers and contributors whose code, documentation and test files helped us build WCX-Observer.
+
+Original plugin and platform
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`DEB for Total Commander <https://github.com/nr084/wcx-observer/blob/main/NOTICE.txt>`_
+
+Alexandre Maximov (2002) and Konstantin Vlasov (2012) wrote the original DEB plugin. Its reader is still part of WCX-Observer.
+
+`Total Commander <https://www.ghisler.com/>`_
+
+Christian Ghisler and Ghisler Software created Total Commander and the WCX interface. We used the WCX 2.21 SE reference to integrate browsing, search and extraction.
+
+`Windows <https://learn.microsoft.com/windows/>`_
+
+Microsoft provides the Windows Installer and Cabinet APIs, the MSIX and PST specifications, and IMAPI for our optical disc tests.
+
+Libraries in the plugin
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`StormLib <https://github.com/ladislav-zezula/StormLib>`_
+
+Ladislav Zezula and contributors made it possible to list and extract Blizzard MPQ archives. We use the copy distributed with Observer.
+
+`7-Zip & LZMA SDK <https://www.7-zip.org/>`_
+
+Igor Pavlov and the 7-Zip contributors wrote the LZMA and LZMA2 decoders and the handlers we use for NSIS, UDF, LZH, virtual disks and filesystems. The LZFSE decoder in 7-Zip draws on work by Apple.
+
+`zlib & blast <https://github.com/madler/zlib>`_
+
+Jean-loup Gailly and Mark Adler created zlib for Deflate, gzip and zlib streams. Mark Adler also wrote blast, which we use to decompress PKWARE DCL data in installers.
+
+`bzip2 <https://sourceware.org/bzip2/>`_
+
+Julian R. Seward and the bzip2 contributors wrote libbzip2, which decodes compressed blocks in ISZ and DMG images.
+
+`libudfread <https://code.videolan.org/videolan/libudfread>`_
+
+Petri Hintukainen, the VLC authors and VideoLAN provide a second way to read UDF directory trees when the first reader cannot open a disc.
+
+Format research and documentation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`Observer for FAR <https://github.com/lazyhamster/Observer>`_
+
+Ariman and the Observer contributors published the modules we consulted to understand installer layouts, game archives and the range of supported containers.
+
+`TotalObserver <https://totalcmd.net/plugins/totalobserver>`_
+
+Egor Vlaznev brought Observer modules to Total Commander. We studied the plugin interface and module configuration in version 1.2.0.
+
+**HLLib & Egosoft**
+
+Ryan Gregg’s HLLib helped us interpret Valve archive structures. Egosoft documented the relationship between CAT catalogs and DAT files.
+
+**Linux, OSDev & Apple**
+
+Linux kernel contributors documented ext4 and the ISO and High Sierra structures. The OSDev community explained El Torito boot catalogs. Apple published the HFS Plus volume specification.
+
+**RPM, libarchive & Linux packages**
+
+The RPM and libarchive teams documented RPM tags and CPIO. We consulted work by the AppImage, Flatpak, OSTree, Alpine apk-tools and Snap teams, as well as documentation from Arch Linux, Void Linux and Gentoo.
+
+`PDF Association & Mozilla PDF.js <https://pdfa.org/files-inside-pdf/>`_
+
+The PDF Association explained how PDFs reference embedded files. The Mozilla PDF.js contributors published sample documents we used to check attachments and annotations.
+
+Development and testing
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`LLVM-MinGW <https://github.com/mstorsjo/llvm-mingw>`_
+
+Martin Storsjö and the LLVM-MinGW, LLVM, Clang and MinGW-w64 communities provide the tools behind both Windows editions of the plugin.
+
+`pycdlib <https://github.com/clalancette/pycdlib>`_
+
+Chris Lalancette and the pycdlib contributors made it possible to generate the UDF 2.60 image used in our tests.
 
 © 2026 nr084 · `GPL-2.0-or-later <https://github.com/nr084/wcx-observer/blob/main/NOTICE.txt>`_

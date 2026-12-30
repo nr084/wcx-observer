@@ -1,3 +1,4 @@
+import {renderCredits} from './credits.mjs'
 import {readFileSync, writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
@@ -29,15 +30,16 @@ for(const lang of [0,1]){
   const meta=t('Read-only plugin','Плагин только для чтения')
   const heading=(s,c)=>s+'\n'+c.repeat(s.length+3)+'\n\n'
   const link=(s,url)=>'`'+s+' <'+url+'>`_'
+  const ack=renderCredits(lang,heading,link,esc)
   const alt=t(link('Русский',repo+'/blob/main/docs/RU.rst'),link('English',repo))
-  let rst=heading('WCX-Observer '+version,'=')+alt+'  ·  '+link(t('Website','Сайт'),home+t('','ru/'))+'  ·  '+link(download+' (Windows x86 / x64)',zip)+'\n\n'
+  let rst=heading('WCX-Observer '+version,'=')+alt+'  ·  '+link(t('Website','Сайт'),home+t('','ru/'))+'  ·  '+link(download+' (Windows x86 / x64)',zip)+'  ·  '+link(ack.title,t('#acknowledgements','#благодарности'))+'_'+'\n\n'
   rst+=meta+' · Total Commander\n\n'+lead+'\n\n'+install+'\n\n'+keys.map(([k,v])=>'- **'+k+'** — '+v).join('\n')+'\n\n'+note+'\n\n'
   rst+=heading(title,'-')+groups.map(g=>link(g.title[lang],home+t('','ru/')+'#'+g.id)).join('  ·  ')+'\n\n'
   for(const g of groups){
     rst+=heading(g.title[lang],'-')
     for(const entry of g.items) rst+='**'+entry.id+'**\n\n'+entry.text[lang].replaceAll('*','\\*')+'\n\n'
   }
-  writeFileSync(t('.github/README.rst','docs/RU.rst'),rst+credit+' · '+link('GPL-2.0-or-later',repo+'/blob/main/NOTICE.txt')+'\n')
+  writeFileSync(t('.github/README.rst','docs/RU.rst'),rst+ack.rst+credit+' · '+link('GPL-2.0-or-later',repo+'/blob/main/NOTICE.txt')+'\n')
   const number=i=>String(i+1).padStart(2,'0')
   const html=`<!doctype html>
 <html lang="${locale}">
@@ -69,12 +71,13 @@ for(const lang of [0,1]){
 <dl>${keys.map(([k,v])=>`<div><dt><kbd>${k}</kbd></dt><dd>${v}</dd></div>`).join('')}</dl></section>
 <section id="formats">
 <div class="tools"><h2>${title}</h2><input hidden type="search" aria-label="${t('Search formats','Поиск форматов')}" placeholder="${t('Search','Поиск')} — ISO, CAB, LZMA…"></div>
-<div class="catalog"><aside>${groups.map((g,i)=>`<a href="#${g.id}"><b>${number(i)}</b>${esc(g.title[lang])}</a>`).join('')}</aside>
+<div class="catalog"><aside>${groups.map((g,i)=>`<a href="#${g.id}"><b>${number(i)}</b>${esc(g.title[lang])}</a>`).join('')}<a href="#credits">${ack.title} ↓</a></aside>
 <div><p role="status" hidden>${t('No matching entries. Try a file extension.','Совпадений нет. Попробуйте указать расширение файла.')}</p>
 ${groups.map((g,i)=>`<section class="group" id="${g.id}"><h3><b>${number(i)}</b>${esc(g.title[lang])}</h3>
 ${g.items.map(entry=>`<article><h4>${esc(entry.id)}</h4><p>${esc(entry.text[lang])}</p></article>`).join('\n')}</section>`).join('\n')}
 </div></div></section>
-</main><footer><a href="${repo}">GitHub ↗</a><span>${credit}</span><a href="${repo}/blob/main/NOTICE.txt">GPL-2.0-or-later</a><a href="#top">${t('Back to top','Наверх')} ↑</a></footer>
+${ack.html}
+</main><footer><a href="#credits">${ack.title}</a><a href="${repo}">GitHub ↗</a><span>${credit}</span><a href="${repo}/blob/main/NOTICE.txt">GPL-2.0-or-later</a><a href="#top">${t('Back to top','Наверх')} ↑</a></footer>
 </body></html>`
   writeFileSync(t('site/index.html','site/ru/index.html'),html+'\n')
 }
